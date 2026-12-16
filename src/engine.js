@@ -1,14 +1,15 @@
 /* Orbit Rules | CommonJS + browser, no network access */
 'use strict';
 const OrbitEngine = (() => {
-  const version = '1.0.0-rc.1';
+  const version = '1.0.0-rc.3';
   const groups = {
     AI:'AI 对话与 API', Video:'视频与直播', Music:'音乐与播客', Research:'科研与文献',
-    Developer:'开发与代码', Office:'办公与协作', Messaging:'即时通信', Social:'社交平台',
+    Developer:'开发与代码', Office:'办公与协作', Mail:'电子邮件', Storage:'云盘与文件', Translate:'翻译与词典',
+    Travel:'出行与地图', Updates:'系统与软件更新', AppleAI:'Apple 智能与 Siri', Messaging:'即时通信', Social:'社交平台',
     Gaming:'游戏与商店', Google:'Google 服务', Microsoft:'Microsoft 服务', Apple:'Apple 服务', Domestic:'国内服务'
   };
   const names = Object.keys(groups);
-  const direct = ['Apple','Domestic'];
+  const direct = ['Apple','Domestic','AppleAI','Updates'];
   const remote = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AdvertisingLite/AdvertisingLite_Domain.list';
   // "all" enables independent policies, including the direct-by-default groups.
   const presets = [
@@ -16,7 +17,7 @@ const OrbitEngine = (() => {
     ['AIOnly','AI 专属',['AI'],'standard',false,'仅 AI 清单走节点，适合对话、编程助手和 API。'],
     ['VideoOnly','视频专属',['Video'],'standard',false,'仅视频清单走节点，其他流量默认直连。'],
     ['AdBlock','仅去广告',[],'standard',false,'拦截已知广告，其余直连。无需代理节点参与分流。'],
-    ['Study','学习与开发',['AI','Research','Developer','Office'],'standard',false,'AI、文献、代码和办公走节点，娱乐默认直连。'],
+    ['Study','学习与开发',['AI','Research','Developer','Office','Mail','Storage','Translate'],'standard',false,'AI、科研、开发、办公、邮件、云盘及翻译走节点，娱乐默认直连。'],
     ['Selective','节省流量','all','standard',false,'已列服务按组分流，未列出的域名直连。'],
     ['Privacy','加强隐私','all','strict',true,'在日常分流上增加统计与追踪拦截，可能影响登录。'],
     ['Clean','排查误拦','all','off',true,'保留日常分流，停用广告和追踪拦截。'],
@@ -38,12 +39,12 @@ const OrbitEngine = (() => {
   function lines(raw) {
     return raw.split(/\r?\n/).map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
   }
-  function exceptions(raw) {
+  function exceptions(raw,enabled=[]) {
     const seen=new Set();
     return lines(raw).map(line=>{
       const [h,p,...extra]=line.split(/\s+/), d=host(h);
-      if(!['DIRECT','PROXY','REJECT'].includes(p)||extra.length||seen.has(d)||/(^|\.)(local|home\.arpa|captive\.apple\.com)$/.test(d))
-        throw Error('例外须为唯一的非本地域名，后接 DIRECT、PROXY 或 REJECT。');
+      if(!['DIRECT','PROXY','REJECT',...enabled].includes(p)||extra.length||seen.has(d)||/(^|\.)(local|home\.arpa|captive\.apple\.com)$/.test(d))
+        throw Error('请使用唯一的非本地域名，后接 DIRECT、PROXY、REJECT 或已勾选的英文服务组名。');
       seen.add(d);
       return 'DOMAIN,'+d+','+p;
     });
@@ -69,20 +70,29 @@ const OrbitEngine = (() => {
     if(!Object.hasOwn(filters,p.filter)||!p.set.every(g=>names.includes(g))||new Set(p.set).size!==p.set.length||
        !/^[A-Za-z]+$/.test(p.id)||typeof p.geo!=='boolean') throw Error('Invalid profile');
     const selected=names.filter(g=>p.set.includes(g));
-    const custom=exceptions(data.base+'\n'+extra);
+    const custom=exceptions(data.base+'\n'+extra,selected);
     const groupsOut=[], rules=[...local,...custom];
     const add=(name,choices)=>groupsOut.push(name+' = select,'+choices.join(',')+',policy-select-name='+choices[0]);
-    const pool=g=>['AI','Video'].includes(g)?g+'Exit':'OtherExit';
+    const pool=g=>['AI','Video','Research'].includes(g)?g+'Exit':'OtherExit';
     for(const name of new Set(selected.map(pool))) groupsOut.push(name+' = select,policy-regex-filter=.+');
     if(p.filter!=='off') add('Ads',['REJECT',p.geo?'PROXY':'DIRECT',p.geo?'DIRECT':'PROXY']);
     if(p.filter==='strict') add('Tracking',['REJECT','PROXY','DIRECT']);
     for(const g of selected) add(g,direct.includes(g)?['DIRECT','PROXY',pool(g)]:['PROXY',pool(g),'DIRECT']);
     if(p.geo) add('Fallback',['PROXY','OtherExit','DIRECT'].filter(x=>x!=='OtherExit'||selected.some(g=>pool(g)===x)));
     for(const [t,d,g] of data.rows) {
-      if((g==='Ads'&&p.filter!=='off')||(g==='Tracking'&&p.filter==='strict')) rules.push([t,d,g].join(','));
+      if((g==='Ads'&&p.filter!=='off')||(g==='Tracking'&&p.filter==='strict')) {if(t!=='DOMAIN'||!custom.some(x=>x.startsWith('DOMAIN,'+d+',')))rules.push([t,d,g].join(','));}
     }
-    if(p.filter==='extended') rules.push('DOMAIN-SET,'+remote+',Ads');
-    for(const [t,d,g] of data.rows) if(selected.includes(g)) rules.push([t,d,g].join(','));
+    const used=new Set(custom.map(x=>x.split(',')[1]));
+    if(p.filter==='extended'){
+      // Explicit user exceptions and built-in filtering always take priority.
+      for(const d of data.protectedHosts){
+        if(used.has(d))continue;
+        const hit=data.rows.find(([t,v,g])=>selected.includes(g)&&(d===v||(t==='DOMAIN-SUFFIX'&&d.endsWith('.'+v))));
+        if(hit){rules.push('DOMAIN,'+d+','+hit[2]);used.add(d);}
+      }
+      rules.push('DOMAIN-SET,'+remote+',Ads');
+    }
+    for(const [t,d,g] of data.rows) if(selected.includes(g) && (t!=='DOMAIN'||!used.has(d))) rules.push([t,d,g].join(','));
     if(p.geo) rules.push('GEOIP,CN,DIRECT');
     rules.push('FINAL,'+(p.geo?'Fallback':'DIRECT'));
     const text=[
@@ -100,7 +110,7 @@ const OrbitEngine = (() => {
   }
   // Static first-match preview. Never attempts DNS, GeoIP or external rule evaluation.
   function inspect(config,input) {
-    const d=host(input);
+    const d=input.trim().toLowerCase().replace(/\.$/,'')==='localhost'?'localhost':host(input);
     let uncertain=false;
     for (const [i,line] of config.rules.entries()) {
       const [t,v,g]=line.split(',');

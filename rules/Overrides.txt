@@ -1,3 +1,4 @@
-# Optional local exceptions, highest priority after LAN.
-# Use EXACT host only, one per line: host DIRECT|PROXY|REJECT
-# Never commit a private host to a public repository.
+# One exact hostname and one policy per row. Keep this file empty when publishing.
+# Allowed: DIRECT, PROXY, REJECT or a service group enabled in the target profile.
+# For specific groups prefer the local web editor. A repository-wide override must work for every profile.
+# example.org DIRECT

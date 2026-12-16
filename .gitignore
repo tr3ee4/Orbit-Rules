@@ -3,3 +3,6 @@ Thumbs.db
 node_modules/
 *.zip
 *.private
+
+/preview/
+/qr/

@@ -21,6 +21,15 @@ jobs:
       - run: node src/build.js --check
       - run: node --test tests/*.test.js
       - run: sha256sum -c dist/SHA256SUMS
+      - name: Create version-pinned QR cards
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !github.event.repository.private
+        run: node src/qrpack.js "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !github.event.repository.private
+        with:
+          name: Orbit-QR
+          path: qr/
+          if-no-files-found: error
       - name: Check optional upstream domain-set format
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node src/check-upstream.js

@@ -65,7 +65,7 @@ test('Focused profiles, boundary matching and fallback',()=>{
   assert.equal(route('Balanced','printer.local'),'DIRECT');
   assert.equal(E.inspect(conf('Extended'),'example.org').uncertain,true);
 });
-test('Custom policy references under 120 group/filter combinations',()=>{
+test('Custom policy references across all single-service and filter combinations',()=>{
   for(const set of [[],...E.names.map(g=>[g]),E.names]) for(const filter of Object.keys(E.filters)) for(const geo of [true,false])
     check(E.compile(data,{id:'Custom',set,filter,geo}));
 });

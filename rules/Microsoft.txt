@@ -10,7 +10,6 @@ azure.com
 azure.net
 windows.com
 windows.net
-windowsupdate.com
 live.com
 live.net
 msecnd.net
