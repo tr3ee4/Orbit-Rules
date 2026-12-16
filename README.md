@@ -33,7 +33,7 @@
 | [Clean](dist/Orbit-Clean.conf) | 保持日常路由，关闭过滤以排查误拦 | 同 Balanced |
 | [Extended](dist/Orbit-Extended.conf) | 日常配置加第三方广告域名表 | 同 Balanced |
 
-除 Clean 外均含标准过滤。**专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video；国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
+除 Clean 外均含标准过滤** — 专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video；国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
 
 ---
 
@@ -44,8 +44,18 @@
 方法一：用 Safari 或 Shadowrocket 扫描二维码即可。方法二：在 Shadowrocket「配置」页面点右上角加号，粘贴规则地址下载。导入后点击文件选「使用配置」，首页「全局路由」设为「配置」并重连。点击图片可放大扫码。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-dark.png">
-  <img alt="Orbit Rules 9 套预设扫码导入" src="figure/profiles-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-1-dark.png">
+  <img alt="Orbit Rules 预设扫码导入 1/3" src="figure/profiles-1-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-2-dark.png">
+  <img alt="Orbit Rules 预设扫码导入 2/3" src="figure/profiles-2-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-3-dark.png">
+  <img alt="Orbit Rules 预设扫码导入 3/3" src="figure/profiles-3-light.png">
 </picture>
 
 <div align="center">
@@ -69,8 +79,23 @@
 23 份分类规则表的原始地址。规则表是域名清单，不是完整配置：扫码可查看原文，在自己的配置中可用 `DOMAIN-SET,地址,策略` 引用。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-dark.png">
-  <img alt="Orbit Rules 23 份规则表二维码" src="figure/rules-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-1-dark.png">
+  <img alt="Orbit Rules 规则表二维码 1/4" src="figure/rules-1-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-2-dark.png">
+  <img alt="Orbit Rules 规则表二维码 2/4" src="figure/rules-2-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-3-dark.png">
+  <img alt="Orbit Rules 规则表二维码 3/4" src="figure/rules-3-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-4-dark.png">
+  <img alt="Orbit Rules 规则表二维码 4/4" src="figure/rules-4-light.png">
 </picture>
 
 [规则目录](rules/) 分为 19 份服务表与 2 份过滤表，另有一份关键主机保护表和一份例外模板。一个域名一行，默认包含子域；前缀 `=` 表示仅匹配该主机。保存为小写 ASCII 或 Punycode。自定义时取消一个服务组后，该域名仍可能落入更宽的父域策略——例如只启用 Google 时，Gemini 可能匹配 google.com。
@@ -103,7 +128,7 @@
 | Updates | Apple 和 Windows 的部分更新主机 | DIRECT |
 | AppleAI | Apple 智能、Siri 与搜索相关主机 | DIRECT |
 
-Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple、AppleAI、Updates、Domestic 默认直连。Study 沿用原来的邮件和云盘覆盖，增加翻译组。AIOnly 不接管 AppleAI 或 Domestic。域名匹配无法按网页路径区分 www.google.com/maps 与 www.google.com/travel，两者都归 Google。AppleAI 只处理网络分流，不会更改产品可用地区。
+Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple、AppleAI、Updates、Domestic 默认直连。Study 沿用原来的邮件和云盘覆盖，增加翻译组。AIOnly 不接管 AppleAI 或 Domestic。域名匹配无法按网页路径区分 ``www.google.com`/maps` 与 ``www.google.com`/travel`，两者都归 Google。AppleAI 只处理网络分流，不会更改产品可用地区。
 
 在选择器中输入域名，展开「对比此域名在 9 套预设中的走向」。同一地址可并排比较默认命中策略，当前自定义结果单独显示。精确域名例外写入下载的本地文件，不会写入预设二维码。
 
@@ -113,11 +138,11 @@ Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple�
 
 ## 规则执行顺序
 
-1. **系统绕行和局域网。**配置沿用系统 DNS，不安装证书或启用 HTTPS 解密。
-2. **本人设置的精确主机例外。**单行格式为 `api.example.org DIRECT`，在网页中也可选 PROXY、REJECT 或已勾选的服务组名，例如 `api.example.org AI`。切换预设保留例外，目标组未启用时会暂停导出。
-3. **Ads，以及 Privacy 中的 Tracking。**默认 REJECT。Extended 在加载第三方 DOMAIN-SET 前，优先按原服务组处理 Protected.txt 中的 35 个完整主机名。用户例外始终优先于服务规则和过滤规则。
-4. **服务域名。**优先匹配层级更深的名称。例如 gemini.google.com → AI，scholar.google.com → Research，www.google.com → Google。
-5. **GEOIP,CN 和 FINAL。**视预设使用。设备的 GeoIP 数据决定结果，选择器只显示条件。
+1. **系统绕行和局域网** — 配置沿用系统 DNS，不安装证书或启用 HTTPS 解密。
+2. **本人设置的精确主机例外** — 单行格式为 `api.example.org DIRECT`，在网页中也可选 PROXY、REJECT 或已勾选的服务组名，例如 `api.example.org AI`。切换预设保留例外，目标组未启用时会暂停导出。
+3. **Ads，以及 Privacy 中的 Tracking** — 默认 REJECT。Extended 在加载第三方 DOMAIN-SET 前，优先按原服务组处理 Protected.txt 中的 35 个完整主机名。用户例外始终优先于服务规则和过滤规则。
+4. **服务域名** — 优先匹配层级更深的名称。例如 `gemini.google.com` → AI，`scholar.google.com` → Research，`www.google.com` → Google。
+5. **GEOIP,CN 和 FINAL** — 视预设使用。设备的 GeoIP 数据决定结果，选择器只显示条件。
 
 ---
 
