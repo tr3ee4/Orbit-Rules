@@ -1,0 +1,46 @@
+.orbit{--ink:#153948;--sea:#11685e;--edge:#cedfe1;--mist:#f2f7f7;margin:28px 0 22px;background:white;border:1px solid var(--edge);border-radius:18px;overflow:hidden;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);overflow-wrap:anywhere;text-align:left}
+.orbit *{box-sizing:border-box;min-width:0}
+.orbit [hidden]{display:none!important}
+.or-head{display:flex;align-items:center;justify-content:space-between;padding:24px 30px;background:linear-gradient(110deg,#102f41 35%,#154e57);color:white}
+.or-kicker{font-size:12px;color:#a8e9de;letter-spacing:1.3px;font-weight:650}
+.or-kicker span{display:inline-block;width:8px;height:8px;background:#8fe5ce;border-radius:100%;margin-right:4px}
+.orbit h3{font-size:clamp(23px,4vw,32px);line-height:1.2;margin:10px 0 7px;color:inherit}
+.orbit p{margin:5px 0 12px;font-size:14px;color:#45616b}
+.or-head p{color:#d4e5ea;margin:0}
+.or-body,.orbit noscript p{padding:0 28px 22px}
+.or-stage{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:24px 0 12px;font-size:17px}
+.or-stage span{font-size:13px;color:#4d6d78}
+#or-profiles,#or-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.orbit :is(button,input,select,textarea){font:inherit;color:inherit;background:white;border:1px solid #b8cdcf;border-radius:9px;padding:9px 14px}
+.orbit button{cursor:pointer;font-weight:600}
+.orbit button:hover:not(:disabled){border-color:var(--sea);background:#f1fafa}
+.orbit :focus-visible{outline:3px solid #d78b21;outline-offset:2px}
+.orbit button:disabled{opacity:.5;cursor:not-allowed}
+#or-profiles button{text-align:left;position:relative;line-height:1.45;padding:11px 16px}
+#or-profiles button[aria-pressed=true]{border-color:var(--sea);background:#e5f5ef;box-shadow:inset 0 0 0 1px var(--sea);color:#11554f}
+#or-profiles button[aria-pressed=true]:after{content:'✓';color:white;background:var(--sea);border-radius:50%;position:absolute;right:12px;top:13px;width:19px;text-align:center;font-size:13px;line-height:19px}
+#or-profiles small{display:block;color:#506873;font-size:13px;font-weight:450}
+.or-hint{margin:14px 0 0;border-left:3px solid #31887f;padding:9px 14px;background:#f1f8f7}
+.orbit .or-warn{color:#86440a;background:#fff4e2;border-color:#c26a1f}
+.orbit details{padding:0 15px;margin:12px 0 0;border:1px solid var(--edge);border-radius:10px}
+.orbit summary{font-weight:600;color:var(--sea);cursor:pointer;padding:11px 0}
+.orbit details[open]{padding-bottom:15px}
+#or-groups{gap:5px 10px}
+#or-groups label{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px;background:var(--mist);border-radius:5px;cursor:pointer}
+#or-groups input{width:17px;height:17px;accent-color:var(--sea);flex-shrink:0}
+.or-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.orbit :is(select,input:not([type=checkbox]),textarea){display:block;width:100%;margin:6px 0;font-size:16px}
+.orbit textarea{font:14px/1.6 ui-monospace,monospace;resize:vertical}
+.or-probe{background:var(--mist);padding:15px 18px;border-radius:12px}
+.or-samples,.or-actions{display:flex;gap:8px;flex-wrap:wrap}
+.or-samples button{font-size:12px;font-weight:500;border-radius:20px;padding:4px 10px}
+.orbit output{display:block;margin:12px 0 4px;font-size:19px;font-weight:700;color:var(--sea);white-space:pre-line}
+.orbit #or-line{font-size:13px;background:none;padding:0;white-space:pre-wrap}
+.or-probe p{margin:8px 0 0;font-size:13px}
+.orbit #or-download{background:var(--sea);color:white;border-color:var(--sea);padding-inline:24px}
+.orbit #or-download:hover{background:#104d4b}
+#or-url{font-size:14px;user-select:all;margin-bottom:10px}
+#or-status{font-size:14px;color:#86440a;margin-top:6px}
+.or-foot{background:#edf3f6;font-size:14px;padding:14px 28px}
+@media(max-width:650px){.or-head svg{display:none}.or-head{padding:20px 16px}.or-body,.or-foot{padding-left:14px;padding-right:14px}#or-profiles,#or-groups{grid-template-columns:1fr 1fr;gap:6px}#or-profiles button{padding:9px;font-size:14px}#or-profiles button[aria-pressed=true]:after{right:7px;top:10px;font-size:11px;width:16px;line-height:16px}.or-row{grid-template-columns:1fr}.or-probe,.orbit details{padding-left:10px;padding-right:10px}.or-actions button{flex:1;padding-inline:5px!important}.or-samples button{font-size:11px}.orbit #or-groups label{font-size:12px;gap:3px}.or-stage{margin-top:18px}.orbit textarea{font-size:16px}}
+@media print{.or-body,.or-head svg{display:none}.or-head{padding:12px}.orbit{break-inside:avoid}.or-foot{padding:12px}}

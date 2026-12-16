@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0-rc.1",
+  "domains": 894,
+  "profiles": {
+    "Balanced": {
+      "file": "Orbit-Balanced.conf",
+      "groups": 18,
+      "rules": 819,
+      "remote": false
+    },
+    "AIOnly": {
+      "file": "Orbit-AIOnly.conf",
+      "groups": 3,
+      "rules": 258,
+      "remote": false
+    },
+    "VideoOnly": {
+      "file": "Orbit-VideoOnly.conf",
+      "groups": 3,
+      "rules": 262,
+      "remote": false
+    },
+    "AdBlock": {
+      "file": "Orbit-AdBlock.conf",
+      "groups": 1,
+      "rules": 195,
+      "remote": false
+    },
+    "Study": {
+      "file": "Orbit-Study.conf",
+      "groups": 7,
+      "rules": 452,
+      "remote": false
+    },
+    "Selective": {
+      "file": "Orbit-Selective.conf",
+      "groups": 17,
+      "rules": 818,
+      "remote": false
+    },
+    "Privacy": {
+      "file": "Orbit-Privacy.conf",
+      "groups": 19,
+      "rules": 908,
+      "remote": false
+    },
+    "Clean": {
+      "file": "Orbit-Clean.conf",
+      "groups": 17,
+      "rules": 637,
+      "remote": false
+    },
+    "Extended": {
+      "file": "Orbit-Extended.conf",
+      "groups": 18,
+      "rules": 820,
+      "remote": true
+    }
+  }
+}

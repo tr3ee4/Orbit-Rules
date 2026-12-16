@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Rules · Shadowrocket 配置选择器</title>
+<style>body{margin:0 auto;width:min(94%,970px);font:16px/1.8 system-ui,sans-serif;background:#f2f6f7;color:#183c4b}main{padding:0 0 40px}footer{padding:0 14px 20px}footer h2{font-size:19px}footer a{color:#12655d}footer li{margin-bottom:6px}footer code{overflow-wrap:anywhere}</style></head><body><main><style>
+.orbit{--ink:#153948;--sea:#11685e;--edge:#cedfe1;--mist:#f2f7f7;margin:28px 0 22px;background:white;border:1px solid var(--edge);border-radius:18px;overflow:hidden;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);overflow-wrap:anywhere;text-align:left}
+.orbit *{box-sizing:border-box;min-width:0}
+.orbit [hidden]{display:none!important}
+.or-head{display:flex;align-items:center;justify-content:space-between;padding:24px 30px;background:linear-gradient(110deg,#102f41 35%,#154e57);color:white}
+.or-kicker{font-size:12px;color:#a8e9de;letter-spacing:1.3px;font-weight:650}
+.or-kicker span{display:inline-block;width:8px;height:8px;background:#8fe5ce;border-radius:100%;margin-right:4px}
+.orbit h3{font-size:clamp(23px,4vw,32px);line-height:1.2;margin:10px 0 7px;color:inherit}
+.orbit p{margin:5px 0 12px;font-size:14px;color:#45616b}
+.or-head p{color:#d4e5ea;margin:0}
+.or-body,.orbit noscript p{padding:0 28px 22px}
+.or-stage{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:24px 0 12px;font-size:17px}
+.or-stage span{font-size:13px;color:#4d6d78}
+#or-profiles,#or-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.orbit :is(button,input,select,textarea){font:inherit;color:inherit;background:white;border:1px solid #b8cdcf;border-radius:9px;padding:9px 14px}
+.orbit button{cursor:pointer;font-weight:600}
+.orbit button:hover:not(:disabled){border-color:var(--sea);background:#f1fafa}
+.orbit :focus-visible{outline:3px solid #d78b21;outline-offset:2px}
+.orbit button:disabled{opacity:.5;cursor:not-allowed}
+#or-profiles button{text-align:left;position:relative;line-height:1.45;padding:11px 16px}
+#or-profiles button[aria-pressed=true]{border-color:var(--sea);background:#e5f5ef;box-shadow:inset 0 0 0 1px var(--sea);color:#11554f}
+#or-profiles button[aria-pressed=true]:after{content:'✓';color:white;background:var(--sea);border-radius:50%;position:absolute;right:12px;top:13px;width:19px;text-align:center;font-size:13px;line-height:19px}
+#or-profiles small{display:block;color:#506873;font-size:13px;font-weight:450}
+.or-hint{margin:14px 0 0;border-left:3px solid #31887f;padding:9px 14px;background:#f1f8f7}
+.orbit .or-warn{color:#86440a;background:#fff4e2;border-color:#c26a1f}
+.orbit details{padding:0 15px;margin:12px 0 0;border:1px solid var(--edge);border-radius:10px}
+.orbit summary{font-weight:600;color:var(--sea);cursor:pointer;padding:11px 0}
+.orbit details[open]{padding-bottom:15px}
+#or-groups{gap:5px 10px}
+#or-groups label{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px;background:var(--mist);border-radius:5px;cursor:pointer}
+#or-groups input{width:17px;height:17px;accent-color:var(--sea);flex-shrink:0}
+.or-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.orbit :is(select,input:not([type=checkbox]),textarea){display:block;width:100%;margin:6px 0;font-size:16px}
+.orbit textarea{font:14px/1.6 ui-monospace,monospace;resize:vertical}
+.or-probe{background:var(--mist);padding:15px 18px;border-radius:12px}
+.or-samples,.or-actions{display:flex;gap:8px;flex-wrap:wrap}
+.or-samples button{font-size:12px;font-weight:500;border-radius:20px;padding:4px 10px}
+.orbit output{display:block;margin:12px 0 4px;font-size:19px;font-weight:700;color:var(--sea);white-space:pre-line}
+.orbit #or-line{font-size:13px;background:none;padding:0;white-space:pre-wrap}
+.or-probe p{margin:8px 0 0;font-size:13px}
+.orbit #or-download{background:var(--sea);color:white;border-color:var(--sea);padding-inline:24px}
+.orbit #or-download:hover{background:#104d4b}
+#or-url{font-size:14px;user-select:all;margin-bottom:10px}
+#or-status{font-size:14px;color:#86440a;margin-top:6px}
+.or-foot{background:#edf3f6;font-size:14px;padding:14px 28px}
+@media(max-width:650px){.or-head svg{display:none}.or-head{padding:20px 16px}.or-body,.or-foot{padding-left:14px;padding-right:14px}#or-profiles,#or-groups{grid-template-columns:1fr 1fr;gap:6px}#or-profiles button{padding:9px;font-size:14px}#or-profiles button[aria-pressed=true]:after{right:7px;top:10px;font-size:11px;width:16px;line-height:16px}.or-row{grid-template-columns:1fr}.or-probe,.orbit details{padding-left:10px;padding-right:10px}.or-actions button{flex:1;padding-inline:5px!important}.or-samples button{font-size:11px}.orbit #or-groups label{font-size:12px;gap:3px}.or-stage{margin-top:18px}.orbit textarea{font-size:16px}}
+@media print{.or-body,.or-head svg{display:none}.or-head{padding:12px}.orbit{break-inside:avoid}.or-foot{padding:12px}}
+</style>
+<section class="orbit" id="shadowrocket-rules" aria-labelledby="or-title">
+<div class="or-head">
+  <div><div class="or-kicker"><span></span> ORBIT &nbsp; / &nbsp; RULES &nbsp; · &nbsp; v1.0.0-rc.1</div>
+  <h3 id="or-title">Shadowrocket Rules</h3>
+  <p>选择一套配置，预览域名走向，再下载到设备。</p></div>
+  <svg width="162" height="108" viewBox="0 0 162 108" aria-hidden="true" fill="none" stroke="#90d9cb"><g transform="translate(81 54) rotate(-24)"><ellipse rx="76" ry="24"/><ellipse rx="47" ry="42" stroke-opacity=".46"/><ellipse rx="68" ry="19" transform="rotate(54)" stroke-dasharray="3 4"/><circle r="14" fill="#90d9cb"/><circle cx="76" r="5" fill="#fff"/><circle cy="-42" r="4" fill="#ffcf8c" stroke="none"/></g></svg>
+</div>
+<noscript><p>请在浏览器中启用 JavaScript，或从配置包中选择 Orbit-Balanced.conf。其他预设见使用说明。</p></noscript>
+<div class="or-body" hidden>
+  <div class="or-stage"><strong>01　选择场景</strong><span>切换场景保留域名例外</span></div>
+  <div id="or-profiles" role="group" aria-label="规则预设"></div>
+  <div class="or-hint" id="or-desc"></div>
+  <details id="or-custom"><summary>自定义分组、过滤强度与例外</summary>
+    <p>勾选的服务会生成独立策略组。Apple 和 Domestic 默认直连，其余组默认使用首页节点。未勾选的服务仍可能匹配更宽泛的域名规则。</p>
+    <div id="or-groups"></div>
+    <div class="or-row"><label>广告过滤<select id="or-filter"></select></label><label>未匹配流量<select id="or-fall"><option value="geo">国内 IP 直连，其他走节点</option><option value="direct">全部直连</option></select></label></div>
+    <label for="or-extra">精确域名例外（可选）</label>
+    <textarea id="or-extra" autocomplete="off" spellcheck="false" rows="2" maxlength="6000" placeholder="example.org DIRECT&#10;api.example.org PROXY"></textarea>
+    <p>每行填一个完整域名和 DIRECT、PROXY 或 REJECT。仅匹配该主机，优先于过滤。请勿粘贴订阅、密码或完整网址。例外会写入下载的文件。</p>
+    <button type="button" id="or-reset">恢复当前预设</button>
+  </details>
+  <div class="or-stage"><strong>02　预览分流</strong><span id="or-count"></span></div>
+  <div class="or-probe">
+    <label for="or-host">输入域名，在本机试算</label>
+    <input id="or-host" type="text" value="chatgpt.com" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="or-samples"><button type="button">chatgpt.com</button><button type="button">youtube.com</button><button type="button">ad.doubleclick.net</button><button type="button">pubmed.ncbi.nlm.nih.gov</button></div>
+    <output aria-live="polite" id="or-result"></output><code id="or-line"></code>
+    <p>按预设默认策略试算，不联网、不写入浏览器存储。设备上的策略选择、系统绕行、解析结果与远程清单可能改变实际走向。</p>
+  </div>
+  <div class="or-stage"><strong>03　获取配置</strong><span id="or-filename"></span></div>
+  <div class="or-actions"><button type="button" id="or-download">下载 .conf</button><button type="button" id="or-copy">复制配置全文</button></div>
+  <div role="status" id="or-status"></div>
+  <details id="or-view"><summary>查看配置源码</summary><textarea id="or-source" aria-label="当前配置源码" rows="10" readonly spellcheck="false"></textarea></details>
+  <details id="or-publish"><summary>已发布到 GitHub？生成远程导入地址</summary>
+    <p>仅适用于已上传的标准预设。请填写可信的公开仓库，核对文件后再导入。自定义版本请用上面的下载按钮。</p>
+    <div class="or-row"><label>仓库名<input id="or-owner" placeholder="owner/repository" autocomplete="off" spellcheck="false" autocapitalize="none"></label><label>分支、标签或提交哈希<input id="or-ref" value="main" autocomplete="off" spellcheck="false" autocapitalize="none"></label></div>
+    <output id="or-url"></output><button id="or-copyurl" type="button">复制配置 URL</button>
+  </details>
+</div>
+<div class="or-foot"><b>导入前先保留原配置。</b> 规则不含节点或线路订阅。专属预设会让未命中的流量直连。域名过滤无法可靠去除与正片同域的广告。</div>
+</section>
+<script id="or-data" type="application/json">{"rows":[["DOMAIN-SUFFIX","ad.api.3g.youku.com","Ads"],["DOMAIN-SUFFIX","appleid.cdn-apple.com.akadns.net","Apple"],["DOMAIN-SUFFIX","browser.events.data.microsoft.com","Tracking"],["DOMAIN-SUFFIX","mobile.events.data.microsoft.com","Tracking"],["DOMAIN-SUFFIX","tv.apple.com.edgekey.net","Video"],["DOMAIN-SUFFIX","a.ads2.msft.net","Ads"],["DOMAIN-SUFFIX","ad.intl.xiaomi.com","Ads"],["DOMAIN-SUFFIX","ad.m.iqiyi.com","Ads"],["DOMAIN-SUFFIX","ad.sina.com.cn","Ads"],["DOMAIN-SUFFIX","adash.m.taobao.com","Ads"],["DOMAIN-SUFFIX","adashx.m.taobao.com","Ads"],["DOMAIN-SUFFIX","adashx.ut.youku.com","Ads"],["DOMAIN-SUFFIX","adimg.uve.weibo.com","Ads"],["DOMAIN-SUFFIX","admusicpic.music.126.net","Ads"],["DOMAIN-SUFFIX","adplus.g.pptv.com","Ads"],["DOMAIN-SUFFIX","ads.sina.com.cn","Ads"],["DOMAIN-SUFFIX","ads.vivo.com.cn","Ads"],["DOMAIN-SUFFIX","adse.wsa.ximalaya.com","Ads"],["DOMAIN-SUFFIX","adservice.google.co.jp","Ads"],["DOMAIN-SUFFIX","adservice.google.co.uk","Ads"],["DOMAIN-SUFFIX","adservice.google.com.hk","Ads"],["DOMAIN-SUFFIX","audio-ssl.itunes.apple.com","Music"],["DOMAIN-SUFFIX","colab.research.google.com","Research"],["DOMAIN-SUFFIX","data.mistat.xiaomi.com","Tracking"],["DOMAIN-SUFFIX","drive.usercontent.google.com","Office"],["DOMAIN-SUFFIX","ingest.de.sentry.io","Tracking"],["DOMAIN-SUFFIX","ingest.us.sentry.io","Tracking"],["DOMAIN-SUFFIX","metrics2.data.hicloud.com","Tracking"],["DOMAIN-SUFFIX","ncbi.nlm.nih.gov","Research"],["DOMAIN-SUFFIX","px.ads.linkedin.com","Tracking"],["DOMAIN-SUFFIX","scholar.google.co.jp","Research"],["DOMAIN-SUFFIX","scholar.google.co.uk","Research"],["DOMAIN-SUFFIX","soundcloud.app.goo.gl","Music"],["DOMAIN-SUFFIX","t7z.cupid.iqiyi.com","Ads"],["DOMAIN-SUFFIX","tracking.intl.miui.com","Tracking"],["DOMAIN-SUFFIX","vortex.data.microsoft.com","Tracking"],["DOMAIN-SUFFIX","watson.telemetry.microsoft.com","Tracking"],["DOMAIN-SUFFIX","ad.163.com","Ads"],["DOMAIN-SUFFIX","ad.byteoversea.com","Ads"],["DOMAIN-SUFFIX","ad.cmvideo.cn","Ads"],["DOMAIN-SUFFIX","ad.mgcld.com","Ads"],["DOMAIN-SUFFIX","ad.mi.com","Ads"],["DOMAIN-SUFFIX","ad.oceanengine.com","Ads"],["DOMAIN-SUFFIX","ad.toutiao.com","Ads"],["DOMAIN-SUFFIX","ad.weibo.com","Ads"],["DOMAIN-SUFFIX","ad.xiaohongshu.com","Ads"],["DOMAIN-SUFFIX","ad.xiaomi.com","Ads"],["DOMAIN-SUFFIX","ad.ximalaya.com","Ads"],["DOMAIN-SUFFIX","ad.zijieapi.com","Ads"],["DOMAIN-SUFFIX","admat.qq.com","Ads"],["DOMAIN-SUFFIX","admob.googleapis.com","Ads"],["DOMAIN-SUFFIX","ads.dbankcloud.com","Ads"],["DOMAIN-SUFFIX","ads.heytapmobi.com","Ads"],["DOMAIN-SUFFIX","ads.huawei.com","Ads"],["DOMAIN-SUFFIX","ads.miui.com","Ads"],["DOMAIN-SUFFIX","ads.msn.com","Ads"],["DOMAIN-SUFFIX","ads.sohu.com","Ads"],["DOMAIN-SUFFIX","ads.spotify.com","Ads"],["DOMAIN-SUFFIX","ads.unity3d.com","Ads"],["DOMAIN-SUFFIX","ads.youtube.com","Ads"],["DOMAIN-SUFFIX","ads1.msn.com","Ads"],["DOMAIN-SUFFIX","ads2.msn.com","Ads"],["DOMAIN-SUFFIX","adsdk.oppo.com","Ads"],["DOMAIN-SUFFIX","adse.ximalaya.com","Ads"],["DOMAIN-SUFFIX","adserver.snapads.com","Ads"],["DOMAIN-SUFFIX","adservice.google.com","Ads"],["DOMAIN-SUFFIX","adsfile.qq.com","Ads"],["DOMAIN-SUFFIX","adshmct.qq.com","Ads"],["DOMAIN-SUFFIX","adslvfile.qq.com","Ads"],["DOMAIN-SUFFIX","adsmind.gdtimg.com","Ads"],["DOMAIN-SUFFIX","adsrich.qq.com","Ads"],["DOMAIN-SUFFIX","adstextview.qq.com","Ads"],["DOMAIN-SUFFIX","adsystem.amazon.com","Ads"],["DOMAIN-SUFFIX","ai.google.dev","AI"],["DOMAIN-SUFFIX","aiplatform.googleapis.com","AI"],["DOMAIN-SUFFIX","aistudio.google.com","AI"],["DOMAIN-SUFFIX","analytics.163.com","Tracking"],["DOMAIN-SUFFIX","analytics.google.com","Tracking"],["DOMAIN-SUFFIX","analytics.pinterest.com","Tracking"],["DOMAIN-SUFFIX","analytics.reddit.com","Tracking"],["DOMAIN-SUFFIX","analytics.spotify.com","Tracking"],["DOMAIN-SUFFIX","analytics.tiktok.com","Tracking"],["DOMAIN-SUFFIX","analytics.twitter.com","Tracking"],["DOMAIN-SUFFIX","analytics.unity3d.com","Tracking"],["DOMAIN-SUFFIX","analytics.yahoo.com","Tracking"],["DOMAIN-SUFFIX","api.segment.com","Tracking"],["DOMAIN-SUFFIX","api.segment.io","Tracking"],["DOMAIN-SUFFIX","api2.branch.io","Tracking"],["DOMAIN-SUFFIX","apple.com.cn","Apple"],["DOMAIN-SUFFIX","atm.youku.com","Ads"],["DOMAIN-SUFFIX","aty.sohu.com","Ads"],["DOMAIN-SUFFIX","bat.bing.com","Ads"],["DOMAIN-SUFFIX","beacon.qq.com","Tracking"],["DOMAIN-SUFFIX","calendar.google.com","Office"],["DOMAIN-SUFFIX","cb.baidu.com","Ads"],["DOMAIN-SUFFIX","cdn.segment.com","Tracking"],["DOMAIN-SUFFIX","chatgpt.livekit.cloud","AI"],["DOMAIN-SUFFIX","cm.bilibili.com","Ads"],["DOMAIN-SUFFIX","copilot-proxy.githubusercontent.com","AI"],["DOMAIN-SUFFIX","copilot.cloud.microsoft","AI"],["DOMAIN-SUFFIX","copilot.github.com","AI"],["DOMAIN-SUFFIX","copilot.microsoft.com","AI"],["DOMAIN-SUFFIX","copilotstudio.microsoft.com","AI"],["DOMAIN-SUFFIX","cpro.baidu.com","Ads"],["DOMAIN-SUFFIX","cpro.baidustatic.com","Ads"],["DOMAIN-SUFFIX","data.bilibili.com","Tracking"],["DOMAIN-SUFFIX","dataflow.biliapi.com","Tracking"],["DOMAIN-SUFFIX","developer.android.com","Developer"],["DOMAIN-SUFFIX","developer.apple.com","Developer"],["DOMAIN-SUFFIX","developer.mozilla.org","Developer"],["DOMAIN-SUFFIX","developers.google.com","Developer"],["DOMAIN-SUFFIX","docs.google.com","Office"],["DOMAIN-SUFFIX","drive.google.com","Office"],["DOMAIN-SUFFIX","duclick.baidu.com","Ads"],["DOMAIN-SUFFIX","ebi.ac.uk","Research"],["DOMAIN-SUFFIX","eclick.baidu.com","Ads"],["DOMAIN-SUFFIX","firebaseanalytics.googleapis.com","Tracking"],["DOMAIN-SUFFIX","gdt.qq.com","Ads"],["DOMAIN-SUFFIX","gemini.google.com","AI"],["DOMAIN-SUFFIX","generativelanguage.googleapis.com","AI"],["DOMAIN-SUFFIX","google.co.jp","Google"],["DOMAIN-SUFFIX","google.co.uk","Google"],["DOMAIN-SUFFIX","google.com.au","Google"],["DOMAIN-SUFFIX","google.com.hk","Google"],["DOMAIN-SUFFIX","google.com.sg","Google"],["DOMAIN-SUFFIX","google.com.tw","Google"],["DOMAIN-SUFFIX","hm.baidu.com","Tracking"],["DOMAIN-SUFFIX","hmma.baidu.com","Tracking"],["DOMAIN-SUFFIX","i-mobile.co.jp","Ads"],["DOMAIN-SUFFIX","iad.apple.com","Ads"],["DOMAIN-SUFFIX","iadsdk.apple.com","Ads"],["DOMAIN-SUFFIX","icloud.com.cn","Apple"],["DOMAIN-SUFFIX","ingest.sentry.io","Tracking"],["DOMAIN-SUFFIX","l.qq.com","Ads"],["DOMAIN-SUFFIX","log.mmstat.com","Tracking"],["DOMAIN-SUFFIX","log.snssdk.com","Tracking"],["DOMAIN-SUFFIX","login.live.com","Office"],["DOMAIN-SUFFIX","mail.google.com","Office"],["DOMAIN-SUFFIX","makersuite.google.com","AI"],["DOMAIN-SUFFIX","mcs.snssdk.com","Tracking"],["DOMAIN-SUFFIX","meet.google.com","Office"],["DOMAIN-SUFFIX","metrics.apple.com","Tracking"],["DOMAIN-SUFFIX","metrics.icloud.com","Tracking"],["DOMAIN-SUFFIX","metrics.mzstatic.com","Tracking"],["DOMAIN-SUFFIX","mobads-logs.baidu.com","Ads"],["DOMAIN-SUFFIX","mobads.baidu.com","Ads"],["DOMAIN-SUFFIX","mta.qq.com","Tracking"],["DOMAIN-SUFFIX","music.126.net","Domestic"],["DOMAIN-SUFFIX","music.apple.com","Music"],["DOMAIN-SUFFIX","nintendo.co.jp","Gaming"],["DOMAIN-SUFFIX","notebooklm.google.com","AI"],["DOMAIN-SUFFIX","onedrive.live.com","Office"],["DOMAIN-SUFFIX","outlook.live.com","Office"],["DOMAIN-SUFFIX","pagead2.google.com","Ads"],["DOMAIN-SUFFIX","pingma.qq.com","Tracking"],["DOMAIN-SUFFIX","pixel.facebook.com","Tracking"],["DOMAIN-SUFFIX","pixel.tapad.com","Tracking"],["DOMAIN-SUFFIX","pixel.wp.com","Tracking"],["DOMAIN-SUFFIX","podcasts.apple.com","Music"],["DOMAIN-SUFFIX","pos.baidu.com","Ads"],["DOMAIN-SUFFIX","scholar.google.com","Research"],["DOMAIN-SUFFIX","scholar.google.de","Research"],["DOMAIN-SUFFIX","stats.wp.com","Tracking"],["DOMAIN-SUFFIX","steamcdn-a.akamaihd.net","Gaming"],["DOMAIN-SUFFIX","steamstore-a.akamaihd.net","Gaming"],["DOMAIN-SUFFIX","teams.microsoft.com","Office"],["DOMAIN-SUFFIX","tongji.baidu.com","Tracking"],["DOMAIN-SUFFIX","tracking.miui.com","Tracking"],["DOMAIN-SUFFIX","tv.apple.com","Video"],["DOMAIN-SUFFIX","tv.applemusic.com","Video"],["DOMAIN-SUFFIX","tvapps.apple.com","Video"],["DOMAIN-SUFFIX","unityads.unity3d.com","Ads"],["DOMAIN-SUFFIX","wlog.kuaishou.com","Tracking"],["DOMAIN-SUFFIX","youtube.googleapis.com","Video"],["DOMAIN-SUFFIX","youtubeembeddedplayer.googleapis.com","Video"],["DOMAIN-SUFFIX","youtubei.googleapis.com","Video"],["DOMAIN-SUFFIX","yt3.ggpht.com","Video"],["DOMAIN-SUFFIX","yt3.googleusercontent.com","Video"],["DOMAIN-SUFFIX","126.com","Domestic"],["DOMAIN-SUFFIX","163.com","Domestic"],["DOMAIN-SUFFIX","1688.com","Domestic"],["DOMAIN-SUFFIX","1drv.com","Office"],["DOMAIN-SUFFIX","1drv.ms","Office"],["DOMAIN-SUFFIX","360buyimg.com","Domestic"],["DOMAIN-SUFFIX","a-mo.net","Ads"],["DOMAIN-SUFFIX","aaplimg.com","Apple"],["DOMAIN-SUFFIX","abema-tv.com","Video"],["DOMAIN-SUFFIX","abema.io","Video"],["DOMAIN-SUFFIX","abema.tv","Video"],["DOMAIN-SUFFIX","acgvideo.com","Domestic"],["DOMAIN-SUFFIX","acm.org","Research"],["DOMAIN-SUFFIX","acs.org","Research"],["DOMAIN-SUFFIX","ad-delivery.net","Ads"],["DOMAIN-SUFFIX","ad-generation.jp","Ads"],["DOMAIN-SUFFIX","ad-stir.com","Ads"],["DOMAIN-SUFFIX","adcolony.com","Ads"],["DOMAIN-SUFFIX","addgene.org","Research"],["DOMAIN-SUFFIX","adform.com","Ads"],["DOMAIN-SUFFIX","adform.net","Ads"],["DOMAIN-SUFFIX","adgrx.com","Ads"],["DOMAIN-SUFFIX","adition.com","Ads"],["DOMAIN-SUFFIX","adjust.com","Tracking"],["DOMAIN-SUFFIX","adjust.io","Tracking"],["DOMAIN-SUFFIX","adkernel.com","Ads"],["DOMAIN-SUFFIX","adkwai.com","Ads"],["DOMAIN-SUFFIX","adlightning.com","Ads"],["DOMAIN-SUFFIX","admanmedia.com","Ads"],["DOMAIN-SUFFIX","admarvel.com","Ads"],["DOMAIN-SUFFIX","admob.com","Ads"],["DOMAIN-SUFFIX","adnxs-simple.com","Ads"],["DOMAIN-SUFFIX","adnxs.com","Ads"],["DOMAIN-SUFFIX","adotmob.com","Ads"],["DOMAIN-SUFFIX","adpushup.com","Ads"],["DOMAIN-SUFFIX","adroll.com","Ads"],["DOMAIN-SUFFIX","adsafeprotected.com","Ads"],["DOMAIN-SUFFIX","adscale.de","Ads"],["DOMAIN-SUFFIX","adsmoloco.com","Ads"],["DOMAIN-SUFFIX","adsrvr.org","Ads"],["DOMAIN-SUFFIX","adswizz.com","Ads"],["DOMAIN-SUFFIX","adsymptotic.com","Ads"],["DOMAIN-SUFFIX","adtech.de","Ads"],["DOMAIN-SUFFIX","adtechus.com","Ads"],["DOMAIN-SUFFIX","adtheorent.com","Ads"],["DOMAIN-SUFFIX","adukwai.com","Ads"],["DOMAIN-SUFFIX","advertising.com","Ads"],["DOMAIN-SUFFIX","adzerk.net","Ads"],["DOMAIN-SUFFIX","ai.google","AI"],["DOMAIN-SUFFIX","airtable.com","Office"],["DOMAIN-SUFFIX","aiv-cdn.net","Video"],["DOMAIN-SUFFIX","aiv-delivery.net","Video"],["DOMAIN-SUFFIX","aka.ms","Microsoft"],["DOMAIN-SUFFIX","alicdn.com","Domestic"],["DOMAIN-SUFFIX","alipay.com","Domestic"],["DOMAIN-SUFFIX","alipayobjects.com","Domestic"],["DOMAIN-SUFFIX","aliyun.com","Domestic"],["DOMAIN-SUFFIX","aliyuncs.com","Domestic"],["DOMAIN-SUFFIX","amap.com","Domestic"],["DOMAIN-SUFFIX","amazon-adsystem.com","Ads"],["DOMAIN-SUFFIX","amazonvideo.com","Video"],["DOMAIN-SUFFIX","amplitude.com","Tracking"],["DOMAIN-SUFFIX","anaconda.com","Developer"],["DOMAIN-SUFFIX","anaconda.org","Developer"],["DOMAIN-SUFFIX","android.com","Google"],["DOMAIN-SUFFIX","anthropic.com","AI"],["DOMAIN-SUFFIX","app-measurement.com","Tracking"],["DOMAIN-SUFFIX","apple-cloudkit.com","Apple"],["DOMAIN-SUFFIX","apple-dns.net","Apple"],["DOMAIN-SUFFIX","apple-mapkit.com","Apple"],["DOMAIN-SUFFIX","apple-pay.com","Apple"],["DOMAIN-SUFFIX","apple.co","Apple"],["DOMAIN-SUFFIX","apple.com","Apple"],["DOMAIN-SUFFIX","apple.news","Apple"],["DOMAIN-SUFFIX","applemusic.com","Music"],["DOMAIN-SUFFIX","applovin.com","Ads"],["DOMAIN-SUFFIX","applovin.net","Ads"],["DOMAIN-SUFFIX","applvn.com","Ads"],["DOMAIN-SUFFIX","appsflyer.com","Tracking"],["DOMAIN-SUFFIX","appsflyersdk.com","Tracking"],["DOMAIN-SUFFIX","appstore.com","Apple"],["DOMAIN-SUFFIX","arxiv.org","Research"],["DOMAIN-SUFFIX","asana.com","Office"],["DOMAIN-SUFFIX","atlassian.com","Developer"],["DOMAIN-SUFFIX","atlassian.net","Developer"],["DOMAIN-SUFFIX","audible.com","Music"],["DOMAIN-SUFFIX","autonavi.com","Domestic"],["DOMAIN-SUFFIX","azure.com","Microsoft"],["DOMAIN-SUFFIX","azure.net","Microsoft"],["DOMAIN-SUFFIX","baidu.com","Domestic"],["DOMAIN-SUFFIX","baidubce.com","Domestic"],["DOMAIN-SUFFIX","baidupcs.com","Domestic"],["DOMAIN-SUFFIX","bamgrid.com","Video"],["DOMAIN-SUFFIX","bandcamp.com","Music"],["DOMAIN-SUFFIX","bankcomm.com","Domestic"],["DOMAIN-SUFFIX","battle.net","Gaming"],["DOMAIN-SUFFIX","bcbits.com","Music"],["DOMAIN-SUFFIX","bcebos.com","Domestic"],["DOMAIN-SUFFIX","bdstatic.com","Domestic"],["DOMAIN-SUFFIX","bidmachine.io","Ads"],["DOMAIN-SUFFIX","bidr.io","Ads"],["DOMAIN-SUFFIX","bidswitch.net","Ads"],["DOMAIN-SUFFIX","biliapi.com","Domestic"],["DOMAIN-SUFFIX","biliapi.net","Domestic"],["DOMAIN-SUFFIX","bilibili.com","Domestic"],["DOMAIN-SUFFIX","bilivideo.com","Domestic"],["DOMAIN-SUFFIX","bing.com","Microsoft"],["DOMAIN-SUFFIX","bing.net","Microsoft"],["DOMAIN-SUFFIX","bioconductor.org","Research"],["DOMAIN-SUFFIX","biorxiv.org","Research"],["DOMAIN-SUFFIX","biostars.org","Research"],["DOMAIN-SUFFIX","bitbucket.org","Developer"],["DOMAIN-SUFFIX","blizzard.com","Gaming"],["DOMAIN-SUFFIX","blogger.com","Google"],["DOMAIN-SUFFIX","blogspot.com","Google"],["DOMAIN-SUFFIX","bluekai.com","Ads"],["DOMAIN-SUFFIX","blzstatic.com","Gaming"],["DOMAIN-SUFFIX","brew.sh","Developer"],["DOMAIN-SUFFIX","browser-intake-datadoghq.com","Tracking"],["DOMAIN-SUFFIX","browser-intake-datadoghq.eu","Tracking"],["DOMAIN-SUFFIX","browser-intake-us3-datadoghq.com","Tracking"],["DOMAIN-SUFFIX","browser-intake-us5-datadoghq.com","Tracking"],["DOMAIN-SUFFIX","bsky.app","Social"],["DOMAIN-SUFFIX","bsky.network","Social"],["DOMAIN-SUFFIX","bsky.social","Social"],["DOMAIN-SUFFIX","bsky.storage","Social"],["DOMAIN-SUFFIX","bun.sh","Developer"],["DOMAIN-SUFFIX","bytedance.com","Domestic"],["DOMAIN-SUFFIX","byteimg.com","Domestic"],["DOMAIN-SUFFIX","canva.com","Office"],["DOMAIN-SUFFIX","casalemedia.com","Ads"],["DOMAIN-SUFFIX","cdn-apple.com","Apple"],["DOMAIN-SUFFIX","cdninstagram.com","Social"],["DOMAIN-SUFFIX","cell.com","Research"],["DOMAIN-SUFFIX","character.ai","AI"],["DOMAIN-SUFFIX","chartbeat.com","Tracking"],["DOMAIN-SUFFIX","chartbeat.net","Tracking"],["DOMAIN-SUFFIX","chartboost.com","Ads"],["DOMAIN-SUFFIX","chatgpt.com","AI"],["DOMAIN-SUFFIX","chrome.com","Google"],["DOMAIN-SUFFIX","chromeos.dev","Google"],["DOMAIN-SUFFIX","chromium.org","Google"],["DOMAIN-SUFFIX","clarity.ms","Tracking"],["DOMAIN-SUFFIX","claude.ai","AI"],["DOMAIN-SUFFIX","claude.com","AI"],["DOMAIN-SUFFIX","claude.site","AI"],["DOMAIN-SUFFIX","claudeassets.com","AI"],["DOMAIN-SUFFIX","claudeusercontent.com","AI"],["DOMAIN-SUFFIX","cloud.microsoft","Office"],["DOMAIN-SUFFIX","cloudflare.com","Developer"],["DOMAIN-SUFFIX","cmbchina.com","Domestic"],["DOMAIN-SUFFIX","cnblogs.com","Domestic"],["DOMAIN-SUFFIX","cnzz.com","Tracking"],["DOMAIN-SUFFIX","codeium.com","AI"],["DOMAIN-SUFFIX","cohere.ai","AI"],["DOMAIN-SUFFIX","cohere.com","AI"],["DOMAIN-SUFFIX","conda-forge.org","Developer"],["DOMAIN-SUFFIX","conda.io","Developer"],["DOMAIN-SUFFIX","contextweb.com","Ads"],["DOMAIN-SUFFIX","coursera.org","Research"],["DOMAIN-SUFFIX","crates.io","Developer"],["DOMAIN-SUFFIX","crazyegg.com","Tracking"],["DOMAIN-SUFFIX","criteo.com","Ads"],["DOMAIN-SUFFIX","criteo.fr","Ads"],["DOMAIN-SUFFIX","criteo.net","Ads"],["DOMAIN-SUFFIX","crossref.org","Research"],["DOMAIN-SUFFIX","crunchyroll.com","Video"],["DOMAIN-SUFFIX","csdn.net","Domestic"],["DOMAIN-SUFFIX","ctrip.com","Domestic"],["DOMAIN-SUFFIX","cursor.com","AI"],["DOMAIN-SUFFIX","cursor.sh","AI"],["DOMAIN-SUFFIX","cursorapi.com","AI"],["DOMAIN-SUFFIX","dailymotion.com","Video"],["DOMAIN-SUFFIX","deepmind.google","AI"],["DOMAIN-SUFFIX","deepseek.com","Domestic"],["DOMAIN-SUFFIX","deezer.com","Music"],["DOMAIN-SUFFIX","demdex.net","Ads"],["DOMAIN-SUFFIX","deno.land","Developer"],["DOMAIN-SUFFIX","dianping.com","Domestic"],["DOMAIN-SUFFIX","didiglobal.com","Domestic"],["DOMAIN-SUFFIX","dingtalk.com","Domestic"],["DOMAIN-SUFFIX","discord.com","Messaging"],["DOMAIN-SUFFIX","discord.gg","Messaging"],["DOMAIN-SUFFIX","discord.media","Messaging"],["DOMAIN-SUFFIX","discordapp.com","Messaging"],["DOMAIN-SUFFIX","discordapp.net","Messaging"],["DOMAIN-SUFFIX","discordcdn.com","Messaging"],["DOMAIN-SUFFIX","disney-plus.net","Video"],["DOMAIN-SUFFIX","disneyplus.com","Video"],["DOMAIN-SUFFIX","dmcdn.net","Video"],["DOMAIN-SUFFIX","docker.com","Developer"],["DOMAIN-SUFFIX","docker.io","Developer"],["DOMAIN-SUFFIX","dockerhub.com","Developer"],["DOMAIN-SUFFIX","doi.org","Research"],["DOMAIN-SUFFIX","dotomi.com","Ads"],["DOMAIN-SUFFIX","douban.com","Domestic"],["DOMAIN-SUFFIX","doubanio.com","Domestic"],["DOMAIN-SUFFIX","doubao.com","Domestic"],["DOMAIN-SUFFIX","doubleclick.com","Ads"],["DOMAIN-SUFFIX","doubleclick.net","Ads"],["DOMAIN-SUFFIX","douyin.com","Domestic"],["DOMAIN-SUFFIX","douyincdn.com","Domestic"],["DOMAIN-SUFFIX","douyinpic.com","Domestic"],["DOMAIN-SUFFIX","dropbox.com","Office"],["DOMAIN-SUFFIX","dropboxapi.com","Office"],["DOMAIN-SUFFIX","dropboxstatic.com","Office"],["DOMAIN-SUFFIX","dropboxusercontent.com","Office"],["DOMAIN-SUFFIX","dssott.com","Video"],["DOMAIN-SUFFIX","dzcdn.net","Music"],["DOMAIN-SUFFIX","ea.com","Gaming"],["DOMAIN-SUFFIX","edx.org","Research"],["DOMAIN-SUFFIX","ele.me","Domestic"],["DOMAIN-SUFFIX","elevenlabs.io","AI"],["DOMAIN-SUFFIX","elsevier.com","Research"],["DOMAIN-SUFFIX","embl.org","Research"],["DOMAIN-SUFFIX","ensembl.org","Research"],["DOMAIN-SUFFIX","epicgames.com","Gaming"],["DOMAIN-SUFFIX","epicgames.dev","Gaming"],["DOMAIN-SUFFIX","everesttech.net","Ads"],["DOMAIN-SUFFIX","exelator.com","Ads"],["DOMAIN-SUFFIX","expasy.org","Research"],["DOMAIN-SUFFIX","facebook.com","Social"],["DOMAIN-SUFFIX","facebook.net","Social"],["DOMAIN-SUFFIX","fal.ai","AI"],["DOMAIN-SUFFIX","fal.media","AI"],["DOMAIN-SUFFIX","fastly.com","Developer"],["DOMAIN-SUFFIX","fb.com","Social"],["DOMAIN-SUFFIX","fbcdn.net","Social"],["DOMAIN-SUFFIX","figma.com","Office"],["DOMAIN-SUFFIX","figma.net","Office"],["DOMAIN-SUFFIX","figshare.com","Research"],["DOMAIN-SUFFIX","firebaseapp.com","Google"],["DOMAIN-SUFFIX","firebaseio.com","Google"],["DOMAIN-SUFFIX","flashtalking.com","Ads"],["DOMAIN-SUFFIX","flurry.com","Tracking"],["DOMAIN-SUFFIX","fortnite.com","Gaming"],["DOMAIN-SUFFIX","freewheel.tv","Ads"],["DOMAIN-SUFFIX","frontiersin.org","Research"],["DOMAIN-SUFFIX","fullstory.com","Tracking"],["DOMAIN-SUFFIX","fullstory.net","Tracking"],["DOMAIN-SUFFIX","fwmrm.net","Ads"],["DOMAIN-SUFFIX","g.co","Google"],["DOMAIN-SUFFIX","gcr.io","Developer"],["DOMAIN-SUFFIX","genome.jp","Research"],["DOMAIN-SUFFIX","getpostman.com","Developer"],["DOMAIN-SUFFIX","ggpht.com","Google"],["DOMAIN-SUFFIX","ghcr.io","Developer"],["DOMAIN-SUFFIX","gifshow.com","Domestic"],["DOMAIN-SUFFIX","gitee.com","Domestic"],["DOMAIN-SUFFIX","github.com","Developer"],["DOMAIN-SUFFIX","github.dev","Developer"],["DOMAIN-SUFFIX","github.io","Developer"],["DOMAIN-SUFFIX","githubapp.com","Developer"],["DOMAIN-SUFFIX","githubassets.com","Developer"],["DOMAIN-SUFFIX","githubcopilot.com","AI"],["DOMAIN-SUFFIX","githubusercontent.com","Developer"],["DOMAIN-SUFFIX","gitlab-static.net","Developer"],["DOMAIN-SUFFIX","gitlab.com","Developer"],["DOMAIN-SUFFIX","gitlab.io","Developer"],["DOMAIN-SUFFIX","gmail.com","Office"],["DOMAIN-SUFFIX","go.dev","Developer"],["DOMAIN-SUFFIX","gog-statics.com","Gaming"],["DOMAIN-SUFFIX","gog.com","Gaming"],["DOMAIN-SUFFIX","golang.com","Developer"],["DOMAIN-SUFFIX","golang.org","Developer"],["DOMAIN-SUFFIX","goo.gl","Google"],["DOMAIN-SUFFIX","google-analytics.com","Tracking"],["DOMAIN-SUFFIX","google.ca","Google"],["DOMAIN-SUFFIX","google.com","Google"],["DOMAIN-SUFFIX","google.de","Google"],["DOMAIN-SUFFIX","google.dev","Google"],["DOMAIN-SUFFIX","google.fr","Google"],["DOMAIN-SUFFIX","googleadservices.com","Ads"],["DOMAIN-SUFFIX","googleapis.com","Google"],["DOMAIN-SUFFIX","googleblog.com","Google"],["DOMAIN-SUFFIX","googlemail.com","Office"],["DOMAIN-SUFFIX","googleplay.com","Google"],["DOMAIN-SUFFIX","googlesource.com","Google"],["DOMAIN-SUFFIX","googlesyndication.com","Ads"],["DOMAIN-SUFFIX","googletagmanager.com","Tracking"],["DOMAIN-SUFFIX","googletagservices.com","Tracking"],["DOMAIN-SUFFIX","googleusercontent.com","Google"],["DOMAIN-SUFFIX","googlevideo.com","Video"],["DOMAIN-SUFFIX","googleweblight.com","Google"],["DOMAIN-SUFFIX","googlezip.net","Google"],["DOMAIN-SUFFIX","gradle.org","Developer"],["DOMAIN-SUFFIX","grammarly.com","Office"],["DOMAIN-SUFFIX","grok.com","AI"],["DOMAIN-SUFFIX","groq.com","AI"],["DOMAIN-SUFFIX","growingio.com","Tracking"],["DOMAIN-SUFFIX","gstatic.com","Google"],["DOMAIN-SUFFIX","gtimg.com","Domestic"],["DOMAIN-SUFFIX","gumgum.com","Ads"],["DOMAIN-SUFFIX","hbo.com","Video"],["DOMAIN-SUFFIX","hbomax.com","Video"],["DOMAIN-SUFFIX","hbonow.com","Video"],["DOMAIN-SUFFIX","hdslb.com","Domestic"],["DOMAIN-SUFFIX","hf.co","Research"],["DOMAIN-SUFFIX","hicloud.com","Domestic"],["DOMAIN-SUFFIX","homebrew.org","Developer"],["DOMAIN-SUFFIX","hotjar.com","Tracking"],["DOMAIN-SUFFIX","hotjar.io","Tracking"],["DOMAIN-SUFFIX","huawei.com","Domestic"],["DOMAIN-SUFFIX","huggingface.co","Research"],["DOMAIN-SUFFIX","huggingfaceusercontent.com","Research"],["DOMAIN-SUFFIX","hulu.com","Video"],["DOMAIN-SUFFIX","huluim.com","Video"],["DOMAIN-SUFFIX","hulustream.com","Video"],["DOMAIN-SUFFIX","icloud-content.com","Apple"],["DOMAIN-SUFFIX","icloud.com","Apple"],["DOMAIN-SUFFIX","id5-sync.com","Ads"],["DOMAIN-SUFFIX","ideogram.ai","AI"],["DOMAIN-SUFFIX","ieee.org","Research"],["DOMAIN-SUFFIX","indexww.com","Ads"],["DOMAIN-SUFFIX","inmobi.cn","Ads"],["DOMAIN-SUFFIX","inmobi.com","Ads"],["DOMAIN-SUFFIX","inmobicdn.net","Ads"],["DOMAIN-SUFFIX","innovid.com","Ads"],["DOMAIN-SUFFIX","inspectlet.com","Tracking"],["DOMAIN-SUFFIX","instagram.com","Social"],["DOMAIN-SUFFIX","iqiyi.com","Domestic"],["DOMAIN-SUFFIX","ironsrc.com","Ads"],["DOMAIN-SUFFIX","itch.io","Gaming"],["DOMAIN-SUFFIX","itch.zone","Gaming"],["DOMAIN-SUFFIX","itunes.com","Apple"],["DOMAIN-SUFFIX","iwork.com","Apple"],["DOMAIN-SUFFIX","jd.com","Domestic"],["DOMAIN-SUFFIX","jetbrains.com","Developer"],["DOMAIN-SUFFIX","jetbrains.net","Developer"],["DOMAIN-SUFFIX","jsdelivr.net","Developer"],["DOMAIN-SUFFIX","jstor.org","Research"],["DOMAIN-SUFFIX","jtvnw.net","Video"],["DOMAIN-SUFFIX","k8s.io","Developer"],["DOMAIN-SUFFIX","kaggle.com","Research"],["DOMAIN-SUFFIX","kaggleusercontent.com","Research"],["DOMAIN-SUFFIX","kakao.com","Messaging"],["DOMAIN-SUFFIX","kakaocdn.net","Messaging"],["DOMAIN-SUFFIX","kegg.jp","Research"],["DOMAIN-SUFFIX","kimi.com","Domestic"],["DOMAIN-SUFFIX","kochava.com","Tracking"],["DOMAIN-SUFFIX","krea.ai","AI"],["DOMAIN-SUFFIX","ksapisrv.com","Domestic"],["DOMAIN-SUFFIX","kuaishou.com","Domestic"],["DOMAIN-SUFFIX","kubernetes.io","Developer"],["DOMAIN-SUFFIX","kugou.com","Domestic"],["DOMAIN-SUFFIX","labs.google","AI"],["DOMAIN-SUFFIX","last.fm","Music"],["DOMAIN-SUFFIX","leagueoflegends.com","Gaming"],["DOMAIN-SUFFIX","leonardo.ai","AI"],["DOMAIN-SUFFIX","licdn.com","Social"],["DOMAIN-SUFFIX","lijit.com","Ads"],["DOMAIN-SUFFIX","line-apps.com","Messaging"],["DOMAIN-SUFFIX","line-scdn.net","Messaging"],["DOMAIN-SUFFIX","line.me","Messaging"],["DOMAIN-SUFFIX","linear.app","Office"],["DOMAIN-SUFFIX","linecorp.com","Messaging"],["DOMAIN-SUFFIX","linkedin.com","Social"],["DOMAIN-SUFFIX","live.com","Microsoft"],["DOMAIN-SUFFIX","live.net","Microsoft"],["DOMAIN-SUFFIX","livefilestore.com","Office"],["DOMAIN-SUFFIX","logrocket.com","Tracking"],["DOMAIN-SUFFIX","logrocket.io","Tracking"],["DOMAIN-SUFFIX","logrocketassets.com","Tracking"],["DOMAIN-SUFFIX","luckyorange.com","Tracking"],["DOMAIN-SUFFIX","luckyorange.net","Tracking"],["DOMAIN-SUFFIX","m.me","Messaging"],["DOMAIN-SUFFIX","mac.com","Apple"],["DOMAIN-SUFFIX","mastodon.social","Social"],["DOMAIN-SUFFIX","mathtag.com","Ads"],["DOMAIN-SUFFIX","maven.org","Developer"],["DOMAIN-SUFFIX","max.com","Video"],["DOMAIN-SUFFIX","mdpi.com","Research"],["DOMAIN-SUFFIX","me.com","Apple"],["DOMAIN-SUFFIX","media.net","Ads"],["DOMAIN-SUFFIX","medium.com","Social"],["DOMAIN-SUFFIX","medrxiv.org","Research"],["DOMAIN-SUFFIX","meituan.com","Domestic"],["DOMAIN-SUFFIX","messenger.com","Messaging"],["DOMAIN-SUFFIX","meta.ai","AI"],["DOMAIN-SUFFIX","mgtv.com","Domestic"],["DOMAIN-SUFFIX","mi.com","Domestic"],["DOMAIN-SUFFIX","microad.jp","Ads"],["DOMAIN-SUFFIX","microsoft.com","Microsoft"],["DOMAIN-SUFFIX","microsoft.net","Microsoft"],["DOMAIN-SUFFIX","microsoft365.com","Office"],["DOMAIN-SUFFIX","microsoftedgeinsider.com","Microsoft"],["DOMAIN-SUFFIX","microsoftonline.com","Office"],["DOMAIN-SUFFIX","microsoftstore.com","Microsoft"],["DOMAIN-SUFFIX","midjourney.com","AI"],["DOMAIN-SUFFIX","minecraft.net","Gaming"],["DOMAIN-SUFFIX","minecraftservices.com","Gaming"],["DOMAIN-SUFFIX","mintegral.com","Ads"],["DOMAIN-SUFFIX","mintegral.net","Ads"],["DOMAIN-SUFFIX","miro.com","Office"],["DOMAIN-SUFFIX","mistral.ai","AI"],["DOMAIN-SUFFIX","miui.com","Domestic"],["DOMAIN-SUFFIX","mixcloud.co","Music"],["DOMAIN-SUFFIX","mixcloud.com","Music"],["DOMAIN-SUFFIX","mixpanel.com","Tracking"],["DOMAIN-SUFFIX","moatads.com","Ads"],["DOMAIN-SUFFIX","mobvista.com","Ads"],["DOMAIN-SUFFIX","mobvista.net","Ads"],["DOMAIN-SUFFIX","mojang.com","Gaming"],["DOMAIN-SUFFIX","mopub.com","Ads"],["DOMAIN-SUFFIX","mouseflow.com","Tracking"],["DOMAIN-SUFFIX","msauth.net","Office"],["DOMAIN-SUFFIX","msecnd.net","Microsoft"],["DOMAIN-SUFFIX","msedge.net","Microsoft"],["DOMAIN-SUFFIX","msft.net","Microsoft"],["DOMAIN-SUFFIX","msftauth.net","Office"],["DOMAIN-SUFFIX","msftauthimages.net","Microsoft"],["DOMAIN-SUFFIX","msftconnecttest.com","Microsoft"],["DOMAIN-SUFFIX","msftncsi.com","Microsoft"],["DOMAIN-SUFFIX","msftstatic.com","Microsoft"],["DOMAIN-SUFFIX","msn.com","Microsoft"],["DOMAIN-SUFFIX","myqcloud.com","Domestic"],["DOMAIN-SUFFIX","mzstatic.com","Apple"],["DOMAIN-SUFFIX","nature.com","Research"],["DOMAIN-SUFFIX","nend.net","Ads"],["DOMAIN-SUFFIX","netease.com","Domestic"],["DOMAIN-SUFFIX","netflix.com","Video"],["DOMAIN-SUFFIX","netflix.net","Video"],["DOMAIN-SUFFIX","netlify.com","Developer"],["DOMAIN-SUFFIX","newrelic.com","Tracking"],["DOMAIN-SUFFIX","nflxext.com","Video"],["DOMAIN-SUFFIX","nflximg.com","Video"],["DOMAIN-SUFFIX","nflximg.net","Video"],["DOMAIN-SUFFIX","nflxsearch.net","Video"],["DOMAIN-SUFFIX","nflxso.net","Video"],["DOMAIN-SUFFIX","nflxvideo.net","Video"],["DOMAIN-SUFFIX","nicovideo.jp","Video"],["DOMAIN-SUFFIX","nimg.jp","Video"],["DOMAIN-SUFFIX","nintendo.com","Gaming"],["DOMAIN-SUFFIX","nintendo.net","Gaming"],["DOMAIN-SUFFIX","nodejs.org","Developer"],["DOMAIN-SUFFIX","notebooklm.google","AI"],["DOMAIN-SUFFIX","notion-static.com","Office"],["DOMAIN-SUFFIX","notion.com","Office"],["DOMAIN-SUFFIX","notion.site","Office"],["DOMAIN-SUFFIX","notion.so","Office"],["DOMAIN-SUFFIX","notionusercontent.com","Office"],["DOMAIN-SUFFIX","npmjs.com","Developer"],["DOMAIN-SUFFIX","npmjs.org","Developer"],["DOMAIN-SUFFIX","nr-data.net","Tracking"],["DOMAIN-SUFFIX","nuget.org","Developer"],["DOMAIN-SUFFIX","oaistatic.com","AI"],["DOMAIN-SUFFIX","oaiusercontent.com","AI"],["DOMAIN-SUFFIX","office.com","Office"],["DOMAIN-SUFFIX","office.net","Office"],["DOMAIN-SUFFIX","office365.com","Office"],["DOMAIN-SUFFIX","openai.com","AI"],["DOMAIN-SUFFIX","openalex.org","Research"],["DOMAIN-SUFFIX","openrouter.ai","AI"],["DOMAIN-SUFFIX","openx.com","Ads"],["DOMAIN-SUFFIX","openx.net","Ads"],["DOMAIN-SUFFIX","oppo.com","Domestic"],["DOMAIN-SUFFIX","orcid.org","Research"],["DOMAIN-SUFFIX","origin.com","Gaming"],["DOMAIN-SUFFIX","oschina.net","Domestic"],["DOMAIN-SUFFIX","osf.io","Research"],["DOMAIN-SUFFIX","oup.com","Research"],["DOMAIN-SUFFIX","outbrain.com","Ads"],["DOMAIN-SUFFIX","outbrainimg.com","Ads"],["DOMAIN-SUFFIX","outlook.com","Office"],["DOMAIN-SUFFIX","overleaf.com","Research"],["DOMAIN-SUFFIX","packagist.org","Developer"],["DOMAIN-SUFFIX","pandora.com","Music"],["DOMAIN-SUFFIX","pangle.io","Ads"],["DOMAIN-SUFFIX","pangleglobal.com","Ads"],["DOMAIN-SUFFIX","pangolin-sdk-toutiao.com","Ads"],["DOMAIN-SUFFIX","paramountplus.com","Video"],["DOMAIN-SUFFIX","pdbj.org","Research"],["DOMAIN-SUFFIX","peacocktv.com","Video"],["DOMAIN-SUFFIX","perplexity.ai","AI"],["DOMAIN-SUFFIX","pglstatp-toutiao.com","Ads"],["DOMAIN-SUFFIX","pinduoduo.com","Domestic"],["DOMAIN-SUFFIX","pinimg.com","Social"],["DOMAIN-SUFFIX","pinterest.com","Social"],["DOMAIN-SUFFIX","pixiv.net","Social"],["DOMAIN-SUFFIX","pkg.dev","Developer"],["DOMAIN-SUFFIX","playstation.com","Gaming"],["DOMAIN-SUFFIX","playstation.net","Gaming"],["DOMAIN-SUFFIX","playvalorant.com","Gaming"],["DOMAIN-SUFFIX","plos.org","Research"],["DOMAIN-SUFFIX","pluto.tv","Video"],["DOMAIN-SUFFIX","pnas.org","Research"],["DOMAIN-SUFFIX","pnpm.io","Developer"],["DOMAIN-SUFFIX","poe.com","AI"],["DOMAIN-SUFFIX","posit.co","Developer"],["DOMAIN-SUFFIX","postman.com","Developer"],["DOMAIN-SUFFIX","pplx.ai","AI"],["DOMAIN-SUFFIX","primevideo.com","Video"],["DOMAIN-SUFFIX","proton.me","Office"],["DOMAIN-SUFFIX","protonmail.com","Office"],["DOMAIN-SUFFIX","pub.network","Ads"],["DOMAIN-SUFFIX","pubmatic.com","Ads"],["DOMAIN-SUFFIX","pximg.net","Social"],["DOMAIN-SUFFIX","pypi.org","Developer"],["DOMAIN-SUFFIX","python.org","Developer"],["DOMAIN-SUFFIX","pythonhosted.org","Developer"],["DOMAIN-SUFFIX","qiyi.com","Domestic"],["DOMAIN-SUFFIX","qiyipic.com","Domestic"],["DOMAIN-SUFFIX","qobuz.com","Music"],["DOMAIN-SUFFIX","qq.com","Domestic"],["DOMAIN-SUFFIX","quantserve.com","Ads"],["DOMAIN-SUFFIX","quay.io","Developer"],["DOMAIN-SUFFIX","quora.com","Social"],["DOMAIN-SUFFIX","quoracdn.net","Social"],["DOMAIN-SUFFIX","r-project.org","Developer"],["DOMAIN-SUFFIX","rbxcdn.com","Gaming"],["DOMAIN-SUFFIX","rcsb.org","Research"],["DOMAIN-SUFFIX","readthedocs.io","Developer"],["DOMAIN-SUFFIX","readthedocs.org","Developer"],["DOMAIN-SUFFIX","recaptcha.net","Google"],["DOMAIN-SUFFIX","redd.it","Social"],["DOMAIN-SUFFIX","reddit.com","Social"],["DOMAIN-SUFFIX","redditmedia.com","Social"],["DOMAIN-SUFFIX","redditspace.com","Social"],["DOMAIN-SUFFIX","redditstatic.com","Social"],["DOMAIN-SUFFIX","replicate.com","AI"],["DOMAIN-SUFFIX","replicate.delivery","AI"],["DOMAIN-SUFFIX","researchgate.net","Research"],["DOMAIN-SUFFIX","riotcdn.net","Gaming"],["DOMAIN-SUFFIX","riotgames.com","Gaming"],["DOMAIN-SUFFIX","roblox.com","Gaming"],["DOMAIN-SUFFIX","royalsocietypublishing.org","Research"],["DOMAIN-SUFFIX","rsc.org","Research"],["DOMAIN-SUFFIX","rubiconproject.com","Ads"],["DOMAIN-SUFFIX","rubygems.org","Developer"],["DOMAIN-SUFFIX","runwayml.com","AI"],["DOMAIN-SUFFIX","rust-lang.org","Developer"],["DOMAIN-SUFFIX","sc-cdn.net","Social"],["DOMAIN-SUFFIX","scdn.co","Music"],["DOMAIN-SUFFIX","science.org","Research"],["DOMAIN-SUFFIX","sciencedirect.com","Research"],["DOMAIN-SUFFIX","scopus.com","Research"],["DOMAIN-SUFFIX","scorecardresearch.com","Tracking"],["DOMAIN-SUFFIX","semanticscholar.org","Research"],["DOMAIN-SUFFIX","sensorsdata.cn","Tracking"],["DOMAIN-SUFFIX","serverfault.com","Developer"],["DOMAIN-SUFFIX","sharepoint.com","Office"],["DOMAIN-SUFFIX","sharepointonline.com","Office"],["DOMAIN-SUFFIX","sharethrough.com","Ads"],["DOMAIN-SUFFIX","showtime.com","Video"],["DOMAIN-SUFFIX","signal.art","Messaging"],["DOMAIN-SUFFIX","signal.group","Messaging"],["DOMAIN-SUFFIX","signal.org","Messaging"],["DOMAIN-SUFFIX","singular.net","Tracking"],["DOMAIN-SUFFIX","skype.com","Microsoft"],["DOMAIN-SUFFIX","slack-edge.com","Office"],["DOMAIN-SUFFIX","slack-files.com","Office"],["DOMAIN-SUFFIX","slack-imgs.com","Office"],["DOMAIN-SUFFIX","slack-msgs.com","Office"],["DOMAIN-SUFFIX","slack.com","Office"],["DOMAIN-SUFFIX","smartadserver.com","Ads"],["DOMAIN-SUFFIX","smartlook.com","Tracking"],["DOMAIN-SUFFIX","smartnews-ads.com","Ads"],["DOMAIN-SUFFIX","snapchat.com","Social"],["DOMAIN-SUFFIX","sndcdn.com","Music"],["DOMAIN-SUFFIX","sogou.com","Domestic"],["DOMAIN-SUFFIX","sohu.com","Domestic"],["DOMAIN-SUFFIX","sonyentertainmentnetwork.com","Gaming"],["DOMAIN-SUFFIX","sora.com","AI"],["DOMAIN-SUFFIX","soundcloud.com","Music"],["DOMAIN-SUFFIX","spoti.fi","Music"],["DOMAIN-SUFFIX","spotify.com","Music"],["DOMAIN-SUFFIX","spotify.link","Music"],["DOMAIN-SUFFIX","spotify.net","Music"],["DOMAIN-SUFFIX","spotifycdn.com","Music"],["DOMAIN-SUFFIX","spotifycdn.net","Music"],["DOMAIN-SUFFIX","spotifycharts.com","Music"],["DOMAIN-SUFFIX","spotx.tv","Ads"],["DOMAIN-SUFFIX","spotxchange.com","Ads"],["DOMAIN-SUFFIX","springer.com","Research"],["DOMAIN-SUFFIX","springerlink.com","Research"],["DOMAIN-SUFFIX","springernature.com","Research"],["DOMAIN-SUFFIX","sstatic.net","Developer"],["DOMAIN-SUFFIX","stability.ai","AI"],["DOMAIN-SUFFIX","stackexchange.com","Developer"],["DOMAIN-SUFFIX","stackoverflow.com","Developer"],["DOMAIN-SUFFIX","steamcommunity.com","Gaming"],["DOMAIN-SUFFIX","steamcontent.com","Gaming"],["DOMAIN-SUFFIX","steamgames.com","Gaming"],["DOMAIN-SUFFIX","steampowered.com","Gaming"],["DOMAIN-SUFFIX","steamserver.net","Gaming"],["DOMAIN-SUFFIX","steamstatic.com","Gaming"],["DOMAIN-SUFFIX","steamusercontent.com","Gaming"],["DOMAIN-SUFFIX","substack.com","Social"],["DOMAIN-SUFFIX","suno.ai","AI"],["DOMAIN-SUFFIX","suno.com","AI"],["DOMAIN-SUFFIX","supersonicads.com","Ads"],["DOMAIN-SUFFIX","superuser.com","Developer"],["DOMAIN-SUFFIX","swift.org","Developer"],["DOMAIN-SUFFIX","t.co","Social"],["DOMAIN-SUFFIX","t.me","Messaging"],["DOMAIN-SUFFIX","taboola.com","Ads"],["DOMAIN-SUFFIX","taboolasyndication.com","Ads"],["DOMAIN-SUFFIX","talkingdata.com","Tracking"],["DOMAIN-SUFFIX","talkingdata.net","Tracking"],["DOMAIN-SUFFIX","tandfonline.com","Research"],["DOMAIN-SUFFIX","tanx.com","Ads"],["DOMAIN-SUFFIX","taobao.com","Domestic"],["DOMAIN-SUFFIX","teads.tv","Ads"],["DOMAIN-SUFFIX","telegra.ph","Messaging"],["DOMAIN-SUFFIX","telegram-cdn.org","Messaging"],["DOMAIN-SUFFIX","telegram.dog","Messaging"],["DOMAIN-SUFFIX","telegram.me","Messaging"],["DOMAIN-SUFFIX","telegram.org","Messaging"],["DOMAIN-SUFFIX","telesco.pe","Messaging"],["DOMAIN-SUFFIX","tencent.com","Domestic"],["DOMAIN-SUFFIX","tencentcloud.com","Domestic"],["DOMAIN-SUFFIX","threads.com","Social"],["DOMAIN-SUFFIX","threads.net","Social"],["DOMAIN-SUFFIX","tidal.com","Music"],["DOMAIN-SUFFIX","tidalhifi.com","Music"],["DOMAIN-SUFFIX","tiktok.com","Video"],["DOMAIN-SUFFIX","tiktokcdn-us.com","Video"],["DOMAIN-SUFFIX","tiktokcdn.com","Video"],["DOMAIN-SUFFIX","tiktokv.com","Video"],["DOMAIN-SUFFIX","tiktokv.us","Video"],["DOMAIN-SUFFIX","tmall.com","Domestic"],["DOMAIN-SUFFIX","together.ai","AI"],["DOMAIN-SUFFIX","together.xyz","AI"],["DOMAIN-SUFFIX","toutiao.com","Domestic"],["DOMAIN-SUFFIX","trello.com","Office"],["DOMAIN-SUFFIX","tremorhub.com","Ads"],["DOMAIN-SUFFIX","triplelift.com","Ads"],["DOMAIN-SUFFIX","ttvnw.net","Video"],["DOMAIN-SUFFIX","tubitv.com","Video"],["DOMAIN-SUFFIX","tuia.cn","Ads"],["DOMAIN-SUFFIX","tumblr.com","Social"],["DOMAIN-SUFFIX","turn.com","Ads"],["DOMAIN-SUFFIX","tweetdeck.com","Social"],["DOMAIN-SUFFIX","twimg.com","Social"],["DOMAIN-SUFFIX","twitch.tv","Video"],["DOMAIN-SUFFIX","twitchcdn.net","Video"],["DOMAIN-SUFFIX","twitchsvc.net","Video"],["DOMAIN-SUFFIX","twitter.com","Social"],["DOMAIN-SUFFIX","ubi.com","Gaming"],["DOMAIN-SUFFIX","ubisoft.com","Gaming"],["DOMAIN-SUFFIX","ubisoftconnect.com","Gaming"],["DOMAIN-SUFFIX","udio.com","AI"],["DOMAIN-SUFFIX","umeng.com","Tracking"],["DOMAIN-SUFFIX","umengcloud.com","Tracking"],["DOMAIN-SUFFIX","umengonline.com","Tracking"],["DOMAIN-SUFFIX","undertone.com","Ads"],["DOMAIN-SUFFIX","unionpay.com","Domestic"],["DOMAIN-SUFFIX","uniprot.org","Research"],["DOMAIN-SUFFIX","unpkg.com","Developer"],["DOMAIN-SUFFIX","unrealengine.com","Gaming"],["DOMAIN-SUFFIX","valvesoftware.com","Gaming"],["DOMAIN-SUFFIX","vercel.com","Developer"],["DOMAIN-SUFFIX","viber.com","Messaging"],["DOMAIN-SUFFIX","viki.com","Video"],["DOMAIN-SUFFIX","vikiplatform.com","Video"],["DOMAIN-SUFFIX","vimeo.com","Video"],["DOMAIN-SUFFIX","vimeocdn.com","Video"],["DOMAIN-SUFFIX","visualstudio.com","Developer"],["DOMAIN-SUFFIX","vivo.com","Domestic"],["DOMAIN-SUFFIX","volces.com","Domestic"],["DOMAIN-SUFFIX","vrv.co","Video"],["DOMAIN-SUFFIX","vscode-cdn.net","Developer"],["DOMAIN-SUFFIX","vscode.dev","Developer"],["DOMAIN-SUFFIX","vungle.com","Ads"],["DOMAIN-SUFFIX","vungle.io","Ads"],["DOMAIN-SUFFIX","wa.me","Messaging"],["DOMAIN-SUFFIX","webofscience.com","Research"],["DOMAIN-SUFFIX","wechat.com","Domestic"],["DOMAIN-SUFFIX","weibo.com","Domestic"],["DOMAIN-SUFFIX","weibocdn.com","Domestic"],["DOMAIN-SUFFIX","weixin.com","Domestic"],["DOMAIN-SUFFIX","weiyun.com","Domestic"],["DOMAIN-SUFFIX","whatsapp.com","Messaging"],["DOMAIN-SUFFIX","whatsapp.net","Messaging"],["DOMAIN-SUFFIX","wikidata.org","Research"],["DOMAIN-SUFFIX","wikimedia.org","Research"],["DOMAIN-SUFFIX","wikipedia.org","Research"],["DOMAIN-SUFFIX","wiley.com","Research"],["DOMAIN-SUFFIX","windows.com","Microsoft"],["DOMAIN-SUFFIX","windows.net","Microsoft"],["DOMAIN-SUFFIX","windowsupdate.com","Microsoft"],["DOMAIN-SUFFIX","windsurf.com","AI"],["DOMAIN-SUFFIX","withgoogle.com","Google"],["DOMAIN-SUFFIX","wwpdb.org","Research"],["DOMAIN-SUFFIX","x.ai","AI"],["DOMAIN-SUFFIX","x.com","Social"],["DOMAIN-SUFFIX","xbox.com","Gaming"],["DOMAIN-SUFFIX","xboxlive.com","Gaming"],["DOMAIN-SUFFIX","xboxservices.com","Gaming"],["DOMAIN-SUFFIX","xhscdn.com","Domestic"],["DOMAIN-SUFFIX","xiaohongshu.com","Domestic"],["DOMAIN-SUFFIX","xiaomi.com","Domestic"],["DOMAIN-SUFFIX","ximalaya.com","Domestic"],["DOMAIN-SUFFIX","yangkeduo.com","Domestic"],["DOMAIN-SUFFIX","yarnpkg.com","Developer"],["DOMAIN-SUFFIX","yieldlab.net","Ads"],["DOMAIN-SUFFIX","yieldmo.com","Ads"],["DOMAIN-SUFFIX","ykimg.com","Domestic"],["DOMAIN-SUFFIX","you.com","AI"],["DOMAIN-SUFFIX","youku.com","Domestic"],["DOMAIN-SUFFIX","youtu.be","Video"],["DOMAIN-SUFFIX","youtube-nocookie.com","Video"],["DOMAIN-SUFFIX","youtube.com","Video"],["DOMAIN-SUFFIX","youtubeeducation.com","Video"],["DOMAIN-SUFFIX","youtubekids.com","Video"],["DOMAIN-SUFFIX","ytimg.com","Video"],["DOMAIN-SUFFIX","zedo.com","Ads"],["DOMAIN-SUFFIX","zemanta.com","Ads"],["DOMAIN-SUFFIX","zenodo.org","Research"],["DOMAIN-SUFFIX","zhihu.com","Domestic"],["DOMAIN-SUFFIX","zhimg.com","Domestic"],["DOMAIN-SUFFIX","zoom.com","Office"],["DOMAIN-SUFFIX","zoom.us","Office"],["DOMAIN-SUFFIX","zoomcdn.net","Office"],["DOMAIN-SUFFIX","zotero.org","Research"],["DOMAIN-SUFFIX","cn","Domestic"]],"base":""}</script>
+<script>
+/* Orbit Rules | CommonJS + browser, no network access */
+'use strict';
+const OrbitEngine = (() => {
+  const version = '1.0.0-rc.1';
+  const groups = {
+    AI:'AI 对话与 API', Video:'视频与直播', Music:'音乐与播客', Research:'科研与文献',
+    Developer:'开发与代码', Office:'办公与协作', Messaging:'即时通信', Social:'社交平台',
+    Gaming:'游戏与商店', Google:'Google 服务', Microsoft:'Microsoft 服务', Apple:'Apple 服务', Domestic:'国内服务'
+  };
+  const names = Object.keys(groups);
+  const direct = ['Apple','Domestic'];
+  const remote = 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AdvertisingLite/AdvertisingLite_Domain.list';
+  // "all" enables independent policies, including the direct-by-default groups.
+  const presets = [
+    ['Balanced','日常分流','all','standard',true,'常用服务分组，国内 IP 直连，其余走节点。'],
+    ['AIOnly','AI 专属',['AI'],'standard',false,'仅 AI 清单走节点，适合对话、编程助手和 API。'],
+    ['VideoOnly','视频专属',['Video'],'standard',false,'仅视频清单走节点，其他流量默认直连。'],
+    ['AdBlock','仅去广告',[],'standard',false,'拦截已知广告，其余直连。无需代理节点参与分流。'],
+    ['Study','学习与开发',['AI','Research','Developer','Office'],'standard',false,'AI、文献、代码和办公走节点，娱乐默认直连。'],
+    ['Selective','节省流量','all','standard',false,'已列服务按组分流，未列出的域名直连。'],
+    ['Privacy','加强隐私','all','strict',true,'在日常分流上增加统计与追踪拦截，可能影响登录。'],
+    ['Clean','排查误拦','all','off',true,'保留日常分流，停用广告和追踪拦截。'],
+    ['Extended','扩展过滤','all','extended',true,'增加第三方远程广告域名表。需联网，内容会变化。']
+  ].map(([id,title,set,filter,geo,description])=>({id,title,set:set==='all'?[...names]:set,filter,geo,description}));
+  const filters = {off:'关闭',standard:'标准',strict:'标准 + 追踪',extended:'标准 + 远程'};
+  const local = [
+    'DOMAIN,localhost,DIRECT','DOMAIN-SUFFIX,local,DIRECT','DOMAIN-SUFFIX,home.arpa,DIRECT',
+    'DOMAIN,captive.apple.com,DIRECT',
+    ...['127.0.0.0/8','10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','169.254.0.0/16'].map(c=>'IP-CIDR,'+c+',DIRECT,no-resolve'),
+    ...['::1/128','fc00::/7','fe80::/10'].map(c=>'IP-CIDR6,'+c+',DIRECT,no-resolve')
+  ];
+  function host(raw) {
+    const h=raw.trim().toLowerCase().replace(/\.$/,'');
+    if(h.length>253 || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(h))
+      throw Error('请输入完整英文域名，不含网址前缀、路径或端口。');
+    return h;
+  }
+  function lines(raw) {
+    return raw.split(/\r?\n/).map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
+  }
+  function exceptions(raw) {
+    const seen=new Set();
+    return lines(raw).map(line=>{
+      const [h,p,...extra]=line.split(/\s+/), d=host(h);
+      if(!['DIRECT','PROXY','REJECT'].includes(p)||extra.length||seen.has(d)||/(^|\.)(local|home\.arpa|captive\.apple\.com)$/.test(d))
+        throw Error('例外须为唯一的非本地域名，后接 DIRECT、PROXY 或 REJECT。');
+      seen.add(d);
+      return 'DOMAIN,'+d+','+p;
+    });
+  }
+  function parse(sources) {
+    const seen=new Set(), rows=[];
+    for(const g of [...names,'Ads','Tracking']) {
+      const entries=lines(sources[g]);
+      if(!entries.length) throw Error('Empty '+g);
+      for(const s of entries) {
+        const exact=s.startsWith('='), d=exact?s.slice(1):s;
+        if(!(g==='Domestic'&&d==='cn') && (host(d)!==d || ['com.cn','co.uk','co.jp','com.au','com.hk','co.in','com.tw','co.nz','org.uk','com.sg','home.arpa'].includes(d)))
+          throw Error('Unsafe domain '+s);
+        if(seen.has(d)) throw Error('Duplicate '+s);
+        seen.add(d);
+        rows.push([exact?'DOMAIN':'DOMAIN-SUFFIX',d,g]);
+      }
+    }
+    // Narrow service rules before their parents. Filter layers have independent priority.
+    return rows.sort((a,b)=>b[1].split('.').length-a[1].split('.').length || (a[1]<b[1]?-1:1));
+  }
+  function compile(data,p,extra='') {
+    if(!Object.hasOwn(filters,p.filter)||!p.set.every(g=>names.includes(g))||new Set(p.set).size!==p.set.length||
+       !/^[A-Za-z]+$/.test(p.id)||typeof p.geo!=='boolean') throw Error('Invalid profile');
+    const selected=names.filter(g=>p.set.includes(g));
+    const custom=exceptions(data.base+'\n'+extra);
+    const groupsOut=[], rules=[...local,...custom];
+    const add=(name,choices)=>groupsOut.push(name+' = select,'+choices.join(',')+',policy-select-name='+choices[0]);
+    const pool=g=>['AI','Video'].includes(g)?g+'Exit':'OtherExit';
+    for(const name of new Set(selected.map(pool))) groupsOut.push(name+' = select,policy-regex-filter=.+');
+    if(p.filter!=='off') add('Ads',['REJECT',p.geo?'PROXY':'DIRECT',p.geo?'DIRECT':'PROXY']);
+    if(p.filter==='strict') add('Tracking',['REJECT','PROXY','DIRECT']);
+    for(const g of selected) add(g,direct.includes(g)?['DIRECT','PROXY',pool(g)]:['PROXY',pool(g),'DIRECT']);
+    if(p.geo) add('Fallback',['PROXY','OtherExit','DIRECT'].filter(x=>x!=='OtherExit'||selected.some(g=>pool(g)===x)));
+    for(const [t,d,g] of data.rows) {
+      if((g==='Ads'&&p.filter!=='off')||(g==='Tracking'&&p.filter==='strict')) rules.push([t,d,g].join(','));
+    }
+    if(p.filter==='extended') rules.push('DOMAIN-SET,'+remote+',Ads');
+    for(const [t,d,g] of data.rows) if(selected.includes(g)) rules.push([t,d,g].join(','));
+    if(p.geo) rules.push('GEOIP,CN,DIRECT');
+    rules.push('FINAL,'+(p.geo?'Fallback':'DIRECT'));
+    const text=[
+      '# Orbit Rules '+version+' | '+p.id+' | Shadowrocket',
+      '# No nodes, passwords, certificates or scripts. Review before importing.',
+      '# Filtering: '+p.filter+' | Local overrides: '+custom.length,
+      ...(p.filter==='extended'?['# Loads blackmatrix7 AdvertisingLite domains over HTTPS.']:[]),
+      '', '[General]', 'bypass-system = true',
+      'skip-proxy = localhost, *.local, 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, captive.apple.com',
+      'dns-server = system',
+      ...(groupsOut.length?['','[Proxy Group]',...groupsOut]:[]),
+      '','[Rule]',...rules,''
+    ].join('\n');
+    return {rules,groupsOut,text};
+  }
+  // Static first-match preview. Never attempts DNS, GeoIP or external rule evaluation.
+  function inspect(config,input) {
+    const d=host(input);
+    let uncertain=false;
+    for (const [i,line] of config.rules.entries()) {
+      const [t,v,g]=line.split(',');
+      if(t==='DOMAIN-SET') {uncertain=true; continue;}
+      if(t==='GEOIP') return {path:'CN → DIRECT / 其他 → Fallback → PROXY',line:'需要设备查询 GeoIP',uncertain};
+      if(t==='FINAL'||(t==='DOMAIN'&&v===d)||(t==='DOMAIN-SUFFIX'&&(d===v||d.endsWith('.'+v)))) {
+        const policy=t==='FINAL'?v:g;
+        const def=config.groupsOut.find(x=>x.startsWith(policy+' = '))?.split(',')[1];
+        return {path:policy+(def?' → '+def:''),line:'#'+(i+1)+'  '+line,uncertain};
+      }
+    }
+    throw Error('Missing FINAL');
+  }
+  return {version,groups,names,direct,filters,presets,parse,compile,inspect,lines,remote,exceptions};
+})();
+if(typeof module!=='undefined') module.exports=OrbitEngine;
+
+(()=>{
+  'use strict';
+  const E=OrbitEngine, data=JSON.parse(document.getElementById('or-data').textContent);
+  const root=document.getElementById('shadowrocket-rules');
+  const el=k=>document.getElementById('or-'+k);
+  const add=(container,tag,text)=>{const n=document.createElement(tag);n.textContent=text;container.append(n);return n;};
+  let current, result, file, custom;
+  const checks=new Map(), buttons=new Map();
+  for(const p of E.presets) {
+    const b=add(el('profiles'),'button',p.title);
+    b.type='button'; add(b,'small',p.id);
+    b.onclick=()=>choose(p,true); buttons.set(p.id,b);
+  }
+  for(const n of E.names) {
+    const label=add(el('groups'),'label',''), c=add(label,'input','');
+    c.type='checkbox'; c.onchange=render; label.title=E.groups[n];
+    add(label,'span',n); checks.set(n,c);
+  }
+  for(const [k,v] of Object.entries(E.filters)) add(el('filter'),'option',v).value=k;
+  function choose(p,keep=false) {
+    current=p;
+    for(const [k,b] of buttons) b.setAttribute('aria-pressed',String(k===p.id));
+    for(const [n,c] of checks) c.checked=p.set.includes(n);
+    el('filter').value=p.filter; el('fall').value=p.geo?'geo':'direct';
+    if(!keep)el('extra').value=''; render();
+  }
+  function probe(){
+    try {
+      if(!result) throw Error('请先修正自定义配置。');
+      const a=E.inspect(result,el('host').value);
+      el('result').textContent=(a.uncertain?'远程清单未命中时，':'')+a.path;
+      el('line').textContent=a.line;
+    } catch(e) {el('result').textContent=e.message;el('line').textContent='';}
+  }
+  function url(){
+    const repo=el('owner').value.trim(), ref=el('ref').value.trim();
+    const ok=/^[a-zA-Z0-9-]+\/[\w.-]+$/.test(repo)&&!/\/\.{1,2}$/.test(repo)&&/^[a-zA-Z0-9_-][\w.-]*$/.test(ref);
+    el('copyurl').disabled=!ok||custom||!result;
+    el('url').textContent=custom?'自定义配置仅在本机生成。':!ok?'请填写 owner/repository 和有效的版本标识。':
+      'https://raw.githubusercontent.com/'+repo+'/'+ref+'/dist/'+file;
+  }
+  function render(){
+    const set=E.names.filter(n=>checks.get(n).checked), filter=el('filter').value, geo=el('fall').value==='geo', extra=el('extra').value;
+    custom=String(set)!==String(current.set)||filter!==current.filter||geo!==current.geo||!!extra.trim();
+    const id=custom?'Custom':current.id;
+    file='Orbit-'+id+'.conf';
+    el('desc').classList.toggle('or-warn',['strict','extended'].includes(filter));
+    el('desc').textContent=custom?
+      '自定义 · '+set.length+' 个服务组 · '+E.filters[filter]+' · '+(geo?'未命中时按国内 IP 判断':'未命中时直连')+
+      (filter==='extended'?'。需联网加载第三方清单。':filter==='strict'?'。可能影响登录。':''):
+      current.description;
+    try{
+      result=E.compile(data,{set,filter,geo,id},extra);
+      el('status').textContent='';
+    }catch(e){result=null;el('status').textContent=e.message;}
+    el('source').value=result?.text||'';
+    el('download').disabled=el('copy').disabled=!result;
+    el('count').textContent=result?result.rules.length+' 条规则 · '+result.groupsOut.length+' 个分组':'配置无效';
+    el('filename').textContent=file;
+    probe();url();
+  }
+  async function copy(text,isURL=false){
+    try{await navigator.clipboard.writeText(text);el('status').textContent='已复制'+(isURL?'配置 URL':'配置全文')+'。';}
+    catch {
+      if(isURL){const r=document.createRange();r.selectNodeContents(el('url'));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+      else{el('view').open=true;el('source').focus();el('source').select();}
+      el('status').textContent='浏览器未允许自动复制，请手动复制选中的内容。';
+    }
+  }
+  el('download').onclick=()=>{
+    if(!result)return;
+    const a=document.createElement('a'), link=URL.createObjectURL(new Blob([result.text],{type:'application/octet-stream'}));
+    a.href=link;a.download=file;root.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(link),30000);
+    el('status').textContent='已请求下载。如浏览器未保存文件，请复制配置全文。';
+  };
+  el('copy').onclick=()=>copy(result.text);
+  el('copyurl').onclick=()=>copy(el('url').textContent,true);
+  el('reset').onclick=()=>choose(current);
+  el('host').oninput=probe;
+  el('owner').oninput=el('ref').oninput=url;
+  el('filter').onchange=el('fall').onchange=el('extra').oninput=render;
+  for(const b of root.querySelectorAll('.or-samples button')) b.onclick=()=>{el('host').value=b.textContent;probe();};
+  const owner=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if(owner&&location.pathname.split('/')[1])el('owner').value=owner[1]+'/'+location.pathname.split('/')[1];
+  choose(E.presets[0]);root.querySelector('.or-body').hidden=false;
+})();
+</script>
+<footer><h2>如何使用</h2><ol>
+<li>先备份原配置，在 Shadowrocket 首页添加自己的节点或订阅。除 AdBlock 外，请确认需要的节点可用。</li>
+<li>将 .conf 存到「文件」。打开「配置 → 从云导入」，选择本地或云盘中的文件。也可在「配置 → ＋」下载已发布的配置 URL。点文件并选择「使用配置」，首页「全局路由」选择「配置」，再重新连接。</li>
+<li>启用对应分组时，AI 和 Video 默认使用 PROXY。如需不同节点，在 AIExit 和 VideoExit 分别选好节点，再把 AI 和 Video 指向对应出口组。OtherExit 为其他分组共用。</li>
+<li>查看客户端连接记录。若页面加载异常，先切回原配置对照。请遵守所在地、所在网络及平台的使用要求。</li></ol>
+<p>Extended 仅附加 <a href="https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/AdvertisingLite">blackmatrix7 的 AdvertisingLite 域名表</a>，导入后由客户端获取。其他预设无需下载远程清单。未开启 HTTPS 解密，不提供地区或服务可用性保证。</p>
+</footer></main></body></html>

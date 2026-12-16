@@ -1,0 +1,41 @@
+<section class="orbit" id="shadowrocket-rules" aria-labelledby="or-title">
+<div class="or-head">
+  <div><div class="or-kicker"><span></span> ORBIT &nbsp; / &nbsp; RULES &nbsp; · &nbsp; v{{VERSION}}</div>
+  <h3 id="or-title">Shadowrocket Rules</h3>
+  <p>选择一套配置，预览域名走向，再下载到设备。</p></div>
+  <svg width="162" height="108" viewBox="0 0 162 108" aria-hidden="true" fill="none" stroke="#90d9cb"><g transform="translate(81 54) rotate(-24)"><ellipse rx="76" ry="24"/><ellipse rx="47" ry="42" stroke-opacity=".46"/><ellipse rx="68" ry="19" transform="rotate(54)" stroke-dasharray="3 4"/><circle r="14" fill="#90d9cb"/><circle cx="76" r="5" fill="#fff"/><circle cy="-42" r="4" fill="#ffcf8c" stroke="none"/></g></svg>
+</div>
+<noscript><p>请在浏览器中启用 JavaScript，或从配置包中选择 Orbit-Balanced.conf。其他预设见使用说明。</p></noscript>
+<div class="or-body" hidden>
+  <div class="or-stage"><strong>01　选择场景</strong><span>切换场景保留域名例外</span></div>
+  <div id="or-profiles" role="group" aria-label="规则预设"></div>
+  <div class="or-hint" id="or-desc"></div>
+  <details id="or-custom"><summary>自定义分组、过滤强度与例外</summary>
+    <p>勾选的服务会生成独立策略组。Apple 和 Domestic 默认直连，其余组默认使用首页节点。未勾选的服务仍可能匹配更宽泛的域名规则。</p>
+    <div id="or-groups"></div>
+    <div class="or-row"><label>广告过滤<select id="or-filter"></select></label><label>未匹配流量<select id="or-fall"><option value="geo">国内 IP 直连，其他走节点</option><option value="direct">全部直连</option></select></label></div>
+    <label for="or-extra">精确域名例外（可选）</label>
+    <textarea id="or-extra" autocomplete="off" spellcheck="false" rows="2" maxlength="6000" placeholder="example.org DIRECT&#10;api.example.org PROXY"></textarea>
+    <p>每行填一个完整域名和 DIRECT、PROXY 或 REJECT。仅匹配该主机，优先于过滤。请勿粘贴订阅、密码或完整网址。例外会写入下载的文件。</p>
+    <button type="button" id="or-reset">恢复当前预设</button>
+  </details>
+  <div class="or-stage"><strong>02　预览分流</strong><span id="or-count"></span></div>
+  <div class="or-probe">
+    <label for="or-host">输入域名，在本机试算</label>
+    <input id="or-host" type="text" value="chatgpt.com" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="or-samples"><button type="button">chatgpt.com</button><button type="button">youtube.com</button><button type="button">ad.doubleclick.net</button><button type="button">pubmed.ncbi.nlm.nih.gov</button></div>
+    <output aria-live="polite" id="or-result"></output><code id="or-line"></code>
+    <p>按预设默认策略试算，不联网、不写入浏览器存储。设备上的策略选择、系统绕行、解析结果与远程清单可能改变实际走向。</p>
+  </div>
+  <div class="or-stage"><strong>03　获取配置</strong><span id="or-filename"></span></div>
+  <div class="or-actions"><button type="button" id="or-download">下载 .conf</button><button type="button" id="or-copy">复制配置全文</button></div>
+  <div role="status" id="or-status"></div>
+  <details id="or-view"><summary>查看配置源码</summary><textarea id="or-source" aria-label="当前配置源码" rows="10" readonly spellcheck="false"></textarea></details>
+  <details id="or-publish"><summary>已发布到 GitHub？生成远程导入地址</summary>
+    <p>仅适用于已上传的标准预设。请填写可信的公开仓库，核对文件后再导入。自定义版本请用上面的下载按钮。</p>
+    <div class="or-row"><label>仓库名<input id="or-owner" placeholder="owner/repository" autocomplete="off" spellcheck="false" autocapitalize="none"></label><label>分支、标签或提交哈希<input id="or-ref" value="main" autocomplete="off" spellcheck="false" autocapitalize="none"></label></div>
+    <output id="or-url"></output><button id="or-copyurl" type="button">复制配置 URL</button>
+  </details>
+</div>
+<div class="or-foot"><b>导入前先保留原配置。</b> 规则不含节点或线路订阅。专属预设会让未命中的流量直连。域名过滤无法可靠去除与正片同域的广告。</div>
+</section>
