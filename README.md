@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/hero-dark.png">
-  <img alt="Orbit Rules — Shadowrocket 分流规则" src="figure/hero-light.png">
-</picture>
+<img alt="Orbit Rules — Shadowrocket 分流规则" src="figure/hero-light.png">
 
 <div align="center">
 
@@ -43,20 +40,11 @@
 
 方法一：用 Safari 或 Shadowrocket 扫描二维码即可。方法二：在 Shadowrocket「配置」页面点右上角加号，粘贴规则地址下载。导入后点击文件选「使用配置」，首页「全局路由」设为「配置」并重连。点击图片可放大扫码。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-1-dark-v2.png">
-  <img alt="Orbit Rules 预设扫码导入 1/3" src="figure/profiles-1-light-v2.png">
-</picture>
+<img alt="Orbit Rules 预设扫码导入 1/3" src="figure/profiles-1-light-v2.png">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-2-dark-v2.png">
-  <img alt="Orbit Rules 预设扫码导入 2/3" src="figure/profiles-2-light-v2.png">
-</picture>
+<img alt="Orbit Rules 预设扫码导入 2/3" src="figure/profiles-2-light-v2.png">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/profiles-3-dark-v2.png">
-  <img alt="Orbit Rules 预设扫码导入 3/3" src="figure/profiles-3-light-v2.png">
-</picture>
+<img alt="Orbit Rules 预设扫码导入 3/3" src="figure/profiles-3-light-v2.png">
 
 <div align="center">
 <sub>规则地址 — <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Balanced.conf">Balanced</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AIOnly.conf">AIOnly</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-VideoOnly.conf">VideoOnly</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AdBlock.conf">AdBlock</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Study.conf">Study</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Selective.conf">Selective</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Privacy.conf">Privacy</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Clean.conf">Clean</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Extended.conf">Extended</a></sub>
@@ -78,25 +66,13 @@
 
 23 份分类规则表的原始地址。规则表是域名清单，不是完整配置：扫码可查看原文，在自己的配置中可用 `DOMAIN-SET,地址,策略` 引用。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-1-dark-v2.png">
-  <img alt="Orbit Rules 规则表二维码 1/4" src="figure/rules-1-light-v2.png">
-</picture>
+<img alt="Orbit Rules 规则表二维码 1/4" src="figure/rules-1-light-v2.png">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-2-dark-v2.png">
-  <img alt="Orbit Rules 规则表二维码 2/4" src="figure/rules-2-light-v2.png">
-</picture>
+<img alt="Orbit Rules 规则表二维码 2/4" src="figure/rules-2-light-v2.png">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-3-dark-v2.png">
-  <img alt="Orbit Rules 规则表二维码 3/4" src="figure/rules-3-light-v2.png">
-</picture>
+<img alt="Orbit Rules 规则表二维码 3/4" src="figure/rules-3-light-v2.png">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figure/rules-4-dark-v2.png">
-  <img alt="Orbit Rules 规则表二维码 4/4" src="figure/rules-4-light-v2.png">
-</picture>
+<img alt="Orbit Rules 规则表二维码 4/4" src="figure/rules-4-light-v2.png">
 
 [规则目录](rules/) 分为 19 份服务表与 2 份过滤表，另有一份关键主机保护表和一份例外模板。一个域名一行，默认包含子域；前缀 `=` 表示仅匹配该主机。保存为小写 ASCII 或 Punycode。自定义时取消一个服务组后，该域名仍可能落入更宽的父域策略——例如只启用 Google 时，Gemini 可能匹配 google.com。
 
