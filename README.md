@@ -110,6 +110,34 @@ Balanced 加第三方广告域名表（远程拉取）。
 
 <img width="200" height="200" alt="Orbit-Extended 二维码" src="figure/Orbit-Extended.png" />
 
+## 规则表二维码
+
+23 份分类规则表的原始地址。规则表是域名清单，不是完整配置：扫码可查看原文，在自己的配置中可用 `DOMAIN-SET,地址,策略` 引用。完整配置扫码见上方「扫码导入」。
+
+| **AI** · 114 条 | **Ads** · 267 条 | **Apple** · 20 条 | **AppleAI** · 6 条 |
+| --- | --- | --- | --- |
+| <img width="140" height="140" alt="AI 规则表二维码" src="figure/rules/AI.png" /><br>[AI.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/AI.txt) | <img width="140" height="140" alt="Ads 规则表二维码" src="figure/rules/Ads.png" /><br>[Ads.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Ads.txt) | <img width="140" height="140" alt="Apple 规则表二维码" src="figure/rules/Apple.png" /><br>[Apple.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Apple.txt) | <img width="140" height="140" alt="AppleAI 规则表二维码" src="figure/rules/AppleAI.png" /><br>[AppleAI.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/AppleAI.txt) |
+
+| **Developer** · 154 条 | **Domestic** · 170 条 | **Gaming** · 78 条 | **Google** · 32 条 |
+| --- | --- | --- | --- |
+| <img width="140" height="140" alt="Developer 规则表二维码" src="figure/rules/Developer.png" /><br>[Developer.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Developer.txt) | <img width="140" height="140" alt="Domestic 规则表二维码" src="figure/rules/Domestic.png" /><br>[Domestic.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Domestic.txt) | <img width="140" height="140" alt="Gaming 规则表二维码" src="figure/rules/Gaming.png" /><br>[Gaming.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Gaming.txt) | <img width="140" height="140" alt="Google 规则表二维码" src="figure/rules/Google.png" /><br>[Google.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Google.txt) |
+
+| **Mail** · 30 条 | **Messaging** · 47 条 | **Microsoft** · 22 条 | **Music** · 52 条 |
+| --- | --- | --- | --- |
+| <img width="140" height="140" alt="Mail 规则表二维码" src="figure/rules/Mail.png" /><br>[Mail.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Mail.txt) | <img width="140" height="140" alt="Messaging 规则表二维码" src="figure/rules/Messaging.png" /><br>[Messaging.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Messaging.txt) | <img width="140" height="140" alt="Microsoft 规则表二维码" src="figure/rules/Microsoft.png" /><br>[Microsoft.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Microsoft.txt) | <img width="140" height="140" alt="Music 规则表二维码" src="figure/rules/Music.png" /><br>[Music.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Music.txt) |
+
+| **Office** · 75 条 | **Overrides** · 0 条 | **Protected** · 35 条 | **Research** · 149 条 |
+| --- | --- | --- | --- |
+| <img width="140" height="140" alt="Office 规则表二维码" src="figure/rules/Office.png" /><br>[Office.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Office.txt) | <img width="140" height="140" alt="Overrides 规则表二维码" src="figure/rules/Overrides.png" /><br>[Overrides.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Overrides.txt) | <img width="140" height="140" alt="Protected 规则表二维码" src="figure/rules/Protected.png" /><br>[Protected.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Protected.txt) | <img width="140" height="140" alt="Research 规则表二维码" src="figure/rules/Research.png" /><br>[Research.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Research.txt) |
+
+| **Social** · 53 条 | **Storage** · 39 条 | **Tracking** · 138 条 | **Translate** · 23 条 |
+| --- | --- | --- | --- |
+| <img width="140" height="140" alt="Social 规则表二维码" src="figure/rules/Social.png" /><br>[Social.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Social.txt) | <img width="140" height="140" alt="Storage 规则表二维码" src="figure/rules/Storage.png" /><br>[Storage.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Storage.txt) | <img width="140" height="140" alt="Tracking 规则表二维码" src="figure/rules/Tracking.png" /><br>[Tracking.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Tracking.txt) | <img width="140" height="140" alt="Translate 规则表二维码" src="figure/rules/Translate.png" /><br>[Translate.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Translate.txt) |
+
+| **Travel** · 53 条 | **Updates** · 26 条 | **Video** · 120 条 |
+| --- | --- | --- |
+| <img width="140" height="140" alt="Travel 规则表二维码" src="figure/rules/Travel.png" /><br>[Travel.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Travel.txt) | <img width="140" height="140" alt="Updates 规则表二维码" src="figure/rules/Updates.png" /><br>[Updates.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Updates.txt) | <img width="140" height="140" alt="Video 规则表二维码" src="figure/rules/Video.png" /><br>[Video.txt](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/rules/Video.txt) |
+
 ## 启用
 
 1. 在 Shadowrocket 首页添加自己的节点或订阅，保留现用配置。
