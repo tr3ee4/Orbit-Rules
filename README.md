@@ -1,22 +1,27 @@
-# Orbit Rules · Shadowrocket
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figure/hero-dark.png">
+  <img alt="Orbit Rules — Shadowrocket 分流规则" src="figure/hero-light.png">
+</picture>
 
-**v1.0.0-rc.3**　·　简体中文说明　·　英文策略组　·　9 套配置
+<div align="center">
 
-在 [dist](dist/) 里选一份 `.conf`，或将 [index.html](index.html) 下载到本机后用浏览器打开。选择器支持组合服务、调整过滤强度、添加单域名例外、离线试算和导出。GitHub 文件浏览页只展示源码。如需在线运行，可把仓库根目录部署到 GitHub Pages。
+**v1.0.0-rc.3**　·　简体中文说明　·　英文策略组
+
+[预设](#01--预设)　·　[扫码导入](#02--扫码导入)　·　[规则表](#03--规则表)　·　[启用](#04--启用)　·　[执行顺序](#06--规则执行顺序)　·　[在线选择器](https://tr3ee4.github.io/Orbit-Rules/)　·　[下载](https://github.com/tr3ee4/Orbit-Rules/releases)
+
+</div>
+
+在 [dist](dist/) 里选一份 `.conf`，或打开[在线选择器](https://tr3ee4.github.io/Orbit-Rules/)组合服务、调整过滤强度、添加单域名例外、离线试算并导出。选择器也可将 [index.html](index.html) 下载到本机后用浏览器打开。
 
 > 候选版已通过本地生成和模拟分流测试，尚待 iOS 真机验证。请保留旧配置。文件不含节点、凭据或线路订阅，只在获准的网络及服务范围内使用。
 
-## 二维码导入
+---
 
-- **还未公开**　完整源码包支持家庭局域网临时试扫。Windows 用户安装 Node.js 22 或 24 后可运行 Preview-Windows.cmd，按提示打开 preview/Import.html。临时服务会共享 9 份预设，仅限可信家庭网络，最长 15 分钟。
-- **已经公开**　打开 index.html 的「04 扫码导入」，填入公开 GitHub 仓库，核对配置原文。可下载单码或 9 张码的 HTML 打印页。同一台 iPhone 也可直接点「在本机打开 Shadowrocket」。
-- **扫码步骤**　用系统相机扫配置码，核对地址，点「使用配置」，把全局路由切到「配置」。若无法唤起，使用备用 HTTPS 码复制地址，在「配置 → ＋」下载。
+<sub>01 — PROFILES</sub>
 
-[二维码、局域网试用与自动生成说明](docs/QR.md) · [配置文件目录](dist/)
+## 预设
 
-## 先选一份
-
-| 文件 | 用途 | 未命中时 |
+| 预设 | 用途 | 未命中时 |
 | --- | --- | --- |
 | [Balanced](dist/Orbit-Balanced.conf) | 建议起点。19 个服务分组，标准广告拦截 | 国内 IP 直连，其他默认走节点 |
 | [AIOnly](dist/Orbit-AIOnly.conf) | AI 对话、模型 API、编程助手 | 直连 |
@@ -28,8 +33,11 @@
 | [Clean](dist/Orbit-Clean.conf) | 保持日常路由，关闭过滤以排查误拦 | 同 Balanced |
 | [Extended](dist/Orbit-Extended.conf) | 日常配置加第三方广告域名表 | 同 Balanced |
 
-除 Clean 外均含标准过滤。**专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video。国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
+除 Clean 外均含标准过滤。**专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video；国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
 
+---
+
+<sub>02 — IMPORT</sub>
 
 ## 扫码导入
 
@@ -40,9 +48,23 @@
   <img alt="Orbit Rules 9 套预设扫码导入" src="figure/profiles-light.png">
 </picture>
 
-规则地址：[Balanced](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Balanced.conf) · [AIOnly](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AIOnly.conf) · [VideoOnly](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-VideoOnly.conf) · [AdBlock](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AdBlock.conf) · [Study](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Study.conf) · [Selective](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Selective.conf) · [Privacy](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Privacy.conf) · [Clean](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Clean.conf) · [Extended](https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Extended.conf)
+<div align="center">
+<sub>规则地址 — <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Balanced.conf">Balanced</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AIOnly.conf">AIOnly</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-VideoOnly.conf">VideoOnly</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AdBlock.conf">AdBlock</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Study.conf">Study</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Selective.conf">Selective</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Privacy.conf">Privacy</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Clean.conf">Clean</a> · <a href="https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Extended.conf">Extended</a></sub>
+</div>
 
-## 规则表二维码
+选择器与局域网试扫：
+
+- **在线选择器**　打开「04 扫码导入」，填入公开 GitHub 仓库，核对配置原文。可下载单码或 9 张码的 HTML 打印页。同一台 iPhone 也可直接点「在本机打开 Shadowrocket」。
+- **家庭局域网试扫**　完整源码包支持临时试扫。Windows 用户安装 Node.js 22 或 24 后运行 `Preview-Windows.cmd`，按提示打开 preview/Import.html。临时服务共享 9 份预设，仅限可信家庭网络，最长 15 分钟。
+- **扫码步骤**　用系统相机扫配置码，核对地址，点「使用配置」，把全局路由切到「配置」。若无法唤起，使用备用 HTTPS 码复制地址，在「配置 → ＋」下载。
+
+详见[二维码、局域网试用与自动生成说明](docs/QR.md)。
+
+---
+
+<sub>03 — RULE TABLES</sub>
+
+## 规则表
 
 23 份分类规则表的原始地址。规则表是域名清单，不是完整配置：扫码可查看原文，在自己的配置中可用 `DOMAIN-SET,地址,策略` 引用。
 
@@ -51,6 +73,12 @@
   <img alt="Orbit Rules 23 份规则表二维码" src="figure/rules-light.png">
 </picture>
 
+[规则目录](rules/) 分为 19 份服务表与 2 份过滤表，另有一份关键主机保护表和一份例外模板。一个域名一行，默认包含子域；前缀 `=` 表示仅匹配该主机。保存为小写 ASCII 或 Punycode。自定义时取消一个服务组后，该域名仍可能落入更宽的父域策略——例如只启用 Google 时，Gemini 可能匹配 google.com。
+
+---
+
+<sub>04 — SETUP</sub>
+
 ## 启用
 
 1. 在 Shadowrocket 首页添加自己的节点或订阅，保留现用配置。
@@ -58,7 +86,11 @@
 3. 点击文件，选「使用配置」。在首页把「全局路由」设为「配置」并重连。菜单随版本可能不同。
 4. 在当前配置的代理分组内检查各组，随后查看客户端连接记录。若出现异常，切回旧配置重连并对照。
 
-**示例**　希望视频走带宽充足的节点、AI 走稳定的节点时，选择 Balanced。在 AIExit、VideoExit 各选一个可用节点，再将 AI 指向 AIExit、Video 指向 VideoExit。默认 PROXY 跟随首页节点，直接选择 DIRECT 会直连。Research 可指向 ResearchExit，单独选择科研节点。其他服务可以共享 OtherExit。节点池会匹配有名称的节点，请手动略过流量和到期提示。
+**示例**　希望视频走带宽充足的节点、AI 走稳定的节点时，选择 Balanced。在 AIExit、VideoExit 各选一个可用节点，再将 AI 指向 AIExit、Video 指向 VideoExit。默认 PROXY 跟随首页节点，直接选择 DIRECT 会直连。Research 可指向 ResearchExit，单独选择科研节点；其他服务可以共享 OtherExit。节点池会匹配有名称的节点，请手动略过流量和到期提示。
+
+---
+
+<sub>05 — GROUPS</sub>
 
 ## 此版本的分组调整
 
@@ -75,19 +107,25 @@ Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple�
 
 在选择器中输入域名，展开「对比此域名在 9 套预设中的走向」。同一地址可并排比较默认命中策略，当前自定义结果单独显示。精确域名例外写入下载的本地文件，不会写入预设二维码。
 
+---
+
+<sub>06 — ORDER</sub>
+
 ## 规则执行顺序
 
-1. 系统绕行和局域网。配置沿用系统 DNS，不安装证书或启用 HTTPS 解密。
-2. 本人设置的精确主机例外。单行格式为 `api.example.org DIRECT`，在网页中也可选 PROXY、REJECT 或已勾选的服务组名，例如 `api.example.org AI`。切换预设保留例外，目标组未启用时会暂停导出。
-3. Ads，以及 Privacy 中的 Tracking。默认 REJECT。Extended 在加载第三方 DOMAIN-SET 前，优先按原服务组处理 Protected.txt 中的 35 个完整主机名。用户例外始终优先于服务规则和过滤规则。
-4. 服务域名。优先匹配层级更深的名称。例如 gemini.google.com → AI，scholar.google.com → Research，www.google.com → Google。
-5. 视预设使用 GEOIP,CN 和 FINAL。设备的 GeoIP 数据决定结果，选择器只显示条件。
+1. **系统绕行和局域网。**配置沿用系统 DNS，不安装证书或启用 HTTPS 解密。
+2. **本人设置的精确主机例外。**单行格式为 `api.example.org DIRECT`，在网页中也可选 PROXY、REJECT 或已勾选的服务组名，例如 `api.example.org AI`。切换预设保留例外，目标组未启用时会暂停导出。
+3. **Ads，以及 Privacy 中的 Tracking。**默认 REJECT。Extended 在加载第三方 DOMAIN-SET 前，优先按原服务组处理 Protected.txt 中的 35 个完整主机名。用户例外始终优先于服务规则和过滤规则。
+4. **服务域名。**优先匹配层级更深的名称。例如 gemini.google.com → AI，scholar.google.com → Research，www.google.com → Google。
+5. **GEOIP,CN 和 FINAL。**视预设使用。设备的 GeoIP 数据决定结果，选择器只显示条件。
 
-[规则目录](rules/) 分为 19 份服务表与 2 份过滤表，另有一份关键主机保护表和一份例外模板。一个域名一行，默认包含子域。前缀 `=` 表示仅匹配该主机。保存为小写 ASCII 或 Punycode。自定义时取消一个服务组后，该域名仍可能落入更宽的父域策略。例如只启用 Google 时，Gemini 可能匹配 google.com。
+---
+
+<sub>07 — MAINTENANCE</sub>
 
 ## 维护与发布
 
-依赖 Node.js 22 或 24，不需要安装第三方包。在仓库根目录运行以下命令。
+依赖 Node.js 22 或 24，不需要安装第三方包。在仓库根目录运行：
 
 ```sh
 node src/build.js
@@ -105,4 +143,8 @@ Windows PowerShell 可用 `node --test` 自动发现测试，使用 `Get-FileHas
 
 ---
 
-© 2026 Joshie. 保留所有权利。源码与配置公开可见供审阅与个人使用，未经许可不得再分发或商用。反馈：tr3ee4@gmail.com
+<div align="center">
+<sub>© 2026 Joshie. 保留所有权利。源码与配置公开可见供审阅与个人使用，未经许可不得再分发或商用。</sub>
+<br>
+<sub>反馈 / Feedback — tr3ee4@gmail.com</sub>
+</div>
