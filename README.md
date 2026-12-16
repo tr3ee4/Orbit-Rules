@@ -22,6 +22,86 @@
 
 除 Clean 外均含标准过滤。**专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video。国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
 
+
+## 扫码导入
+
+方法一：用 Safari 或 Shadowrocket 扫描二维码即可。  
+方法二：在 Shadowrocket「配置」页面点右上角加号，粘贴规则地址下载。
+
+导入后点击文件选「使用配置」，首页「全局路由」设为「配置」并重连。
+
+### Balanced · 建议起点
+
+13 个服务分组，标准广告拦截。国内 IP 直连，其他默认走节点。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Balanced.conf>
+
+<img width="200" height="200" alt="Orbit-Balanced 二维码" src="figure/Orbit-Balanced.png" />
+
+### AIOnly · 只走 AI
+
+AI 对话、模型 API、编程助手走节点，其余直连。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AIOnly.conf>
+
+<img width="200" height="200" alt="Orbit-AIOnly 二维码" src="figure/Orbit-AIOnly.png" />
+
+### VideoOnly · 只走视频
+
+YouTube、Netflix、Twitch 等视频服务走节点，其余直连。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-VideoOnly.conf>
+
+<img width="200" height="200" alt="Orbit-VideoOnly 二维码" src="figure/Orbit-VideoOnly.png" />
+
+### AdBlock · 只过滤广告
+
+不做分流，只过滤广告，其余直连。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-AdBlock.conf>
+
+<img width="200" height="200" alt="Orbit-AdBlock 二维码" src="figure/Orbit-AdBlock.png" />
+
+### Study · 学习研究
+
+AI、文献、开发与协作走节点，其余直连。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Study.conf>
+
+<img width="200" height="200" alt="Orbit-Study 二维码" src="figure/Orbit-Study.png" />
+
+### Selective · 按清单分流
+
+按已知服务分流，未知流量直连，控制面最小。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Selective.conf>
+
+<img width="200" height="200" alt="Orbit-Selective 二维码" src="figure/Orbit-Selective.png" />
+
+### Privacy · 加强过滤
+
+Balanced 加统计、崩溃上报和追踪过滤。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Privacy.conf>
+
+<img width="200" height="200" alt="Orbit-Privacy 二维码" src="figure/Orbit-Privacy.png" />
+
+### Clean · 关闭过滤
+
+保持 Balanced 路由，关闭过滤以排查误拦。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Clean.conf>
+
+<img width="200" height="200" alt="Orbit-Clean 二维码" src="figure/Orbit-Clean.png" />
+
+### Extended · 远程广告表
+
+Balanced 加第三方广告域名表（远程拉取）。
+
+规则地址：<https://raw.githubusercontent.com/tr3ee4/Orbit-Rules/main/dist/Orbit-Extended.conf>
+
+<img width="200" height="200" alt="Orbit-Extended 二维码" src="figure/Orbit-Extended.png" />
+
 ## 启用
 
 1. 在 Shadowrocket 首页添加自己的节点或订阅，保留现用配置。
