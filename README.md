@@ -33,7 +33,7 @@
 | [Clean](dist/Orbit-Clean.conf) | 保持日常路由，关闭过滤以排查误拦 | 同 Balanced |
 | [Extended](dist/Orbit-Extended.conf) | 日常配置加第三方广告域名表 | 同 Balanced |
 
-除 Clean 外均含标准过滤** — 专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video；国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
+除 Clean 外均含标准过滤。**专属模式只按清单分流**，没有应用级隔离。第三方登录、公共 CDN、硬编码 IP、地区限制及账号资格需分别检查。YouTube Music 与视频共享的域名归入 Video；国内视频站与部分国内 AI 站归入 Domestic。请按实际连接记录核对。
 
 ---
 
