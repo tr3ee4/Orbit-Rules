@@ -128,7 +128,7 @@
 | Updates | Apple 和 Windows 的部分更新主机 | DIRECT |
 | AppleAI | Apple 智能、Siri 与搜索相关主机 | DIRECT |
 
-Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple、AppleAI、Updates、Domestic 默认直连。Study 沿用原来的邮件和云盘覆盖，增加翻译组。AIOnly 不接管 AppleAI 或 Domestic。域名匹配无法按网页路径区分 ``www.google.com`/maps` 与 ``www.google.com`/travel`，两者都归 Google。AppleAI 只处理网络分流，不会更改产品可用地区。
+Balanced、Selective、Clean、Privacy、Extended 使用全部服务组。Apple、AppleAI、Updates、Domestic 默认直连。Study 沿用原来的邮件和云盘覆盖，增加翻译组。AIOnly 不接管 AppleAI 或 Domestic。域名匹配无法按网页路径区分 ``www.google.com/maps` 与 ``www.google.com/travel`，两者都归 Google。AppleAI 只处理网络分流，不会更改产品可用地区。
 
 在选择器中输入域名，展开「对比此域名在 9 套预设中的走向」。同一地址可并排比较默认命中策略，当前自定义结果单独显示。精确域名例外写入下载的本地文件，不会写入预设二维码。
 
